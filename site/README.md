@@ -1,4 +1,4 @@
-# Sajith Jeewantha — Portfolio v1.3.0
+# Sajith Jeewantha — Portfolio v1.4.0
 
 Personal portfolio, blog and career roadmaps of **Sajith Jeewantha**, Software Engineer — live at [sajithjeewantha.com](https://sajithjeewantha.com).
 
@@ -45,7 +45,7 @@ A fast, fully static site built with **Astro 7** and **Tailwind CSS 4**. All con
 - **Blog** in Markdown with syntax highlighting, math (KaTeX), Mermaid diagrams, an "On this page" list that highlights the section you're reading, reading time, tags, RSS feed and drafts
 - **Roadmaps** (`/roadmaps/`): 12 career tracks for 2027 (Foundations → Deep Learning, Cloud & IAM, AI / Harness / Context Engineering and more), each with four stages, saved checklists, time estimates from your weekly hours, Mermaid diagrams, KaTeX math and verified references
 - **Connect links** with a name tooltip and the network's brand colour on hover, tuned for contrast in both themes
-- **Starry-sky background**: twinkling stars with faint constellation lines, small gold Latin crosses, a Star of Bethlehem and the occasional shooting star; they move away from the cursor (or a finger) and drift back
+- **Starry-sky background**: twinkling stars with faint constellation lines, small gold Latin crosses, a Star of Bethlehem and the occasional shooting star; they move away from the cursor (or a finger) and drift back. Shown on the homepage; roadmap and blog pages stay clear for reading
 - **Light / Dark / System** theme switch (dark by default), remembered per visitor, with no flash on load
 - **Content as data**: JSON files validated by schemas — a typo fails the build, never the live site
 - **Optimised images**: logos and photos are resized and converted to WebP at build time (a 112 KB PNG becomes about 3 KB)
@@ -455,14 +455,14 @@ All colours are CSS variables in `src/styles/global.css` (`:root` for light, `[d
 
 ### Starry-sky background
 
-`src/components/StarrySky.astro` draws an animated night sky on a `<canvas>` behind every page (it's included once, in `BaseLayout.astro`, on top of the soft stained-glass glows of `.backdrop`):
+`src/components/StarrySky.astro` draws an animated night sky on a `<canvas>` behind the homepage and other non-reading pages (it's included once, in `BaseLayout.astro`, on top of the soft stained-glass glows of `.backdrop`):
 
 - twinkling stars and four-point sparkles at different depths, joined by faint constellation lines;
 - a few small gold **Latin crosses** and one or two **Stars of Bethlehem**;
 - a gold **shooting star** every 8–15 seconds;
 - stars and crosses **move away from the cursor** (or a finger on touch screens) and drift back.
 
-On long-reading pages (roadmap tracks and blog posts) the sky is dimmed with `<BaseLayout sky="dim">`, so crosses and sparkles don't compete with the text.
+Reading pages turn it off with `<BaseLayout sky="none">` for a clear, calm view: the roadmaps hub and every track, the blog list and every post. They keep the background colour and glows; the sky's script doesn't run there at all.
 
 Tuning lives in the `SETTINGS` object at the top of the script: `density` (stars, `1` = normal), `radius` (cursor reach in px, `80`), `symbols` (crosses + Star of Bethlehem), `shooting`, `lines` and `halo` (soft gold light around the cursor). Colours come from the theme tokens, so it follows the light/dark switch automatically. The canvas is decorative (`aria-hidden`, no pointer events), pauses in hidden tabs, and caps its resolution at 2× for performance.
 
@@ -643,4 +643,4 @@ Once v1 is live, the old Cloud Run service, Artifact Registry repository, Terraf
 
 ---
 
-© Sajith Jeewantha · v1.3.0
+© Sajith Jeewantha · v1.4.0

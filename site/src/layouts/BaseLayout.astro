@@ -22,8 +22,8 @@ interface Props {
   noindex?: boolean;
   /** Theme used when the visitor has not picked one. Dark by default (the starry sky is designed for it). */
   defaultTheme?: 'light' | 'dark' | 'system';
-  /** Starry-sky strength: 'full' (default) or 'dim' for long-reading pages, so symbols don't sit behind text. */
-  sky?: 'full' | 'dim';
+  /** Animated starry sky: 'full' (default) or 'none' for reading pages (roadmaps, blog), which keep only the background glows. */
+  sky?: 'full' | 'none';
   /** Sets <html data-section> so a section can scope its own tokens (e.g. the slate reading theme). */
   section?: string;
 }
@@ -132,7 +132,7 @@ const ogAlt = ogImageAlt ?? (!ogImage && image === avatar ? `Portrait of ${profi
   </head>
   <body class="min-h-dvh">
     <div class="backdrop" aria-hidden="true"></div>
-    <StarrySky />
+    {sky !== 'none' && <StarrySky />}
     <a
       href="#main"
       class="sr-only z-[100] rounded-lg bg-lapis px-4 py-2 text-on-lapis focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
