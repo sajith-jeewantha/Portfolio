@@ -1,15 +1,107 @@
 # Portfolio — Sajith Jeewantha
 
-Source for [sajithjeewantha.com](https://sajithjeewantha.com): a static portfolio, blog and [career roadmaps](https://sajithjeewantha.com/roadmaps/) built with **Astro** and **Tailwind CSS** (current version: **v1.3.0**).
+[![Site (Astro) — check & build](https://github.com/sajith-jeewantha/Portfolio/actions/workflows/site.yml/badge.svg)](https://github.com/sajith-jeewantha/Portfolio/actions/workflows/site.yml)
 
-The app lives in [`site/`](site/).
+Source code for **[sajithjeewantha.com](https://sajithjeewantha.com)**: my personal portfolio, blog and career roadmaps. It's a fast, fully static site built with **Astro** and **Tailwind CSS**. All content lives in this repository as JSON and Markdown, with no database and no server.
+
+**Current version: v1.4.0** · [Releases](https://github.com/sajith-jeewantha/Portfolio/releases)
+
+---
+
+## About me
+
+I'm **Sajith Jeewantha**, a Software Engineer Intern at **[Choreo Labs](https://choreolabs.com/)** (formerly WSO2) in Colombo, Sri Lanka. I work across deep learning, machine learning, AI agents, the Model Context Protocol (MCP), data collection and integration (Ballerina and Choreo Integration). Alongside engineering, I'm pursuing an MPhil in Software Engineering with a research focus on intelligent systems.
+
+This site is where I show my work, write about what I learn, and keep my study plan in public.
+
+## What's on the site
+
+| Section | What you'll find |
+| --- | --- |
+| **[Home](https://sajithjeewantha.com/)** | About, experience, education and certifications, projects (with a category filter), technology stack, latest posts and contact links |
+| **[Roadmaps](https://sajithjeewantha.com/roadmaps/)** | 12 career tracks for 2027, from math foundations and cloud IAM to training LLMs, AI engineering and harness engineering. Each has four stages, checklists saved in your browser, time estimates based on your weekly hours, diagrams and verified references. |
+| **[Blog](https://sajithjeewantha.com/blog/)** | Notes and articles, including a 14-part series, *[From Transformers to agentic AI](https://sajithjeewantha.com/blog/llm-concepts-transformers-to-agentic-ai/)* (Transformers, BERT, LoRA, RAG, GraphRAG, MCP, A2A, Agent Skills, Qwen 4 and more). Also available as an [RSS feed](https://sajithjeewantha.com/rss.xml). |
+
+**Highlights**
+
+- **"Cathedral Glass" design:** stained-glass colours, rose-window hero art drawn as a neural network, and a starry-sky homepage with gold crosses and shooting stars that move away from your cursor
+- **Comfortable reading:** dark theme by default with a Light / Dark / System switch; roadmaps and blog posts use a calm, clear background
+- **Rich posts:** syntax-highlighted code, math (KaTeX), Mermaid diagrams, a highlighted "On this page" list and series navigation
+- **Fast and accessible:** static HTML on a CDN, very little JavaScript, optimised images, keyboard-friendly, and respects reduced motion
+- **SEO built in:** sitemap with last-modified dates, RSS, JSON-LD structured data and generated social preview cards for every post and roadmap
+
+## Tech stack
+
+| Area | Choice |
+| --- | --- |
+| Framework | [Astro 7](https://astro.build) (static output) |
+| Styling | [Tailwind CSS 4](https://tailwindcss.com) |
+| Content | Astro content collections: JSON for portfolio data, Markdown for posts and roadmaps, validated with Zod |
+| Math and diagrams | [KaTeX](https://katex.org) (rendered at build time) and [Mermaid](https://mermaid.js.org) |
+| Social cards | [Satori](https://github.com/vercel/satori) and sharp, generated at build time |
+| Hosting | [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/) (static assets) |
+| CI | GitHub Actions: type and content check, then build, on every pull request |
+
+## Repository layout
+
+```
+Portfolio/
+├── site/                      # The Astro site (all source code lives here)
+│   ├── src/data/              # Portfolio content as JSON (profile, experience, projects, …)
+│   ├── src/content/blog/      # Blog posts (Markdown)
+│   ├── src/content/roadmaps/  # One Markdown file per roadmap track
+│   ├── src/components/        # UI components (hero art, starry sky, diagrams, …)
+│   ├── src/pages/             # Routes: home, /blog, /roadmaps, RSS, social cards
+│   ├── wrangler.jsonc         # Cloudflare Workers deployment config
+│   └── README.md              # Full developer guide
+└── .github/workflows/site.yml # CI: check and build
+```
+
+## Quick start
+
+Requires **Node.js 22.23.4 or newer** and npm.
 
 ```sh
-cd site
+git clone https://github.com/sajith-jeewantha/Portfolio.git
+cd Portfolio/site
 npm install
 npm run dev      # http://localhost:4321
 ```
 
-See **[site/README.md](site/README.md)** for all commands, how to edit content (JSON and Markdown, including the roadmaps), the design system, themes and deployment.
+Before pushing, run the same checks as CI:
 
-> The previous version (v0: Django + PostgreSQL on Supabase, deployed to Cloud Run with Terraform) is preserved in the git history before the `v1.0.0` release.
+```sh
+npm run check && npm run build
+```
+
+**[site/README.md](site/README.md)** is the full guide. It covers every command, how to edit each kind of content (profile, projects, blog posts, series, roadmaps), the design system, themes, SEO and deployment.
+
+## How changes ship
+
+1. Work happens on a `feature/*` branch, and each change is a pull request, which CI checks and builds.
+2. Features are collected on a `release/vX.Y.Z` branch, which is merged into `master`.
+3. Merging into `master` deploys the live site to Cloudflare.
+4. Each release is tagged (`vX.Y.Z`) and published on GitHub. The version lives in `site/package.json` and `site/src/data/site.json`, and the site footer shows it.
+
+Versions follow [semantic versioning](https://semver.org): new sections or features bump the minor version, fixes and small content changes bump the patch.
+
+## Release history
+
+| Version | Highlights |
+| --- | --- |
+| **v1.4.0** | 14-part blog series *From Transformers to agentic AI*, with series navigation and diagrams in posts; clear background on roadmap and blog pages; new Docker logo |
+| v1.3.0 | Starry-sky background with gold crosses and shooting stars; dark theme by default |
+| v1.2.1 | WSO2 renamed to Choreo Labs across the site |
+| v1.2.0 | Generated social preview cards for the blog and roadmaps |
+| v1.1.0 | Roadmaps section (12 tracks); Hugging Face profile; social link tooltips and brand colours; highlighted "On this page" list |
+| v1.0.0 | Rebuilt as a static Astro and Tailwind site, with content as JSON and Markdown |
+| v0.x | The original Django and PostgreSQL site on Cloud Run, preserved in the git history before v1.0.0 |
+
+## Contact
+
+- Website: [sajithjeewantha.com](https://sajithjeewantha.com)
+- LinkedIn: [sajith-jeewantha](https://www.linkedin.com/in/sajith-jeewantha/)
+- GitHub: [sajith-jeewantha](https://github.com/sajith-jeewantha)
+- Hugging Face: [sajith-jeewantha](https://huggingface.co/sajith-jeewantha)
+
+© Sajith Jeewantha

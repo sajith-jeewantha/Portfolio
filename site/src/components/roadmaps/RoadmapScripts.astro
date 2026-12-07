@@ -3,9 +3,9 @@
  * Client behaviour shared by the Roadmaps hub and track pages:
  *  - weekly-hours picker → recomputes every "≈ N weeks" estimate
  *  - stage checklists saved in localStorage, with per-stage / per-track meters
- *  - Mermaid diagrams, drawn on demand and redrawn when the theme changes
  *  - reading-progress bar
- * (The "On this page" highlight lives in components/TocSpy.astro.)
+ * (The "On this page" highlight lives in components/TocSpy.astro; diagrams in
+ * components/MermaidDiagrams.astro.)
  * Everything degrades gracefully: without JS the page still reads top to bottom.
  */
 ---
@@ -111,101 +111,5 @@
     };
     addEventListener('scroll', () => !ticking && (ticking = requestAnimationFrame(update) > 0), { passive: true });
     update();
-  }
-
-  /* ---------------- Mermaid ---------------- */
-  // Markdown ```mermaid fences arrive as <pre class="mermaid"> or <pre><code class="language-mermaid">.
-  document.querySelectorAll<HTMLElement>('pre.mermaid, pre:has(> code.language-mermaid)').forEach((pre) => {
-    const fig = document.createElement('figure');
-    fig.className = 'mermaid-figure not-prose';
-    fig.dataset.src = pre.textContent ?? '';
-    const out = document.createElement('div');
-    out.className = 'mermaid-out';
-    pre.classList.add('mermaid-src');
-    pre.replaceWith(fig);
-    fig.append(out, pre);
-  });
-
-  const figures = [...document.querySelectorAll<HTMLElement>('.mermaid-figure')];
-  if (figures.length) {
-    let seq = 0;
-    let mermaidMod: typeof import('mermaid').default | undefined;
-    const draw = async (targets: HTMLElement[]) => {
-      mermaidMod ??= (await import('mermaid')).default;
-      const css = getComputedStyle(document.documentElement);
-      const v = (name: string) => css.getPropertyValue(name).trim();
-      const dark = document.documentElement.dataset.theme === 'dark';
-      for (const fig of targets) {
-        const accent = getComputedStyle(fig).getPropertyValue('--accent').trim() || v('--lapis');
-        mermaidMod.initialize({
-          startOnLoad: false,
-          securityLevel: 'strict',
-          theme: 'base',
-          darkMode: dark,
-          fontFamily: "'Inter Variable', ui-sans-serif, system-ui, sans-serif",
-          fontSize: 14,
-          flowchart: { curve: 'basis', padding: 12, htmlLabels: true, useMaxWidth: true },
-          themeVariables: {
-            background: v('--bg-elev'),
-            mainBkg: v('--bg'),
-            primaryColor: v('--bg'),
-            primaryTextColor: v('--ink'),
-            primaryBorderColor: accent,
-            secondaryBorderColor: accent,
-            useGradient: false,
-            gradientStart: accent,
-            gradientStop: accent,
-            secondaryColor: v('--bg-elev'),
-            tertiaryColor: v('--bg-elev'),
-            lineColor: v('--muted'),
-            textColor: v('--text'),
-            clusterBkg: v('--bg-elev'),
-            clusterBorder: v('--line-strong'),
-            titleColor: v('--ink'),
-            edgeLabelBackground: v('--bg-elev'),
-            nodeTextColor: v('--ink'),
-            noteBkgColor: v('--bg'),
-            noteTextColor: v('--text'),
-            noteBorderColor: v('--line-strong'),
-            actorBkg: v('--bg'),
-            actorBorder: accent,
-            actorTextColor: v('--ink'),
-            signalColor: v('--muted'),
-            signalTextColor: v('--text'),
-          },
-        });
-        try {
-          const { svg } = await mermaidMod.render(`mmd-${++seq}`, fig.dataset.src ?? '');
-          const out = fig.querySelector('.mermaid-out')!;
-          out.innerHTML = svg;
-          // Never shrink a diagram below 70% of its natural size; wide ones scroll sideways instead.
-          const el = out.querySelector('svg');
-          const natural = Number(el?.getAttribute('viewBox')?.split(/\s+/)[2]);
-          if (el && natural) el.style.minWidth = `${Math.round(natural * 0.7)}px`;
-          fig.dataset.rendered = '';
-        } catch (err) {
-          console.error('Mermaid diagram failed to render', err);
-        }
-      }
-    };
-
-    // Draw each diagram when it nears the viewport; redraw drawn ones on theme change.
-    const drawn = new Set<HTMLElement>();
-    const io = new IntersectionObserver(
-      (entries) => {
-        const due = entries.filter((e) => e.isIntersecting).map((e) => e.target as HTMLElement);
-        due.forEach((el) => {
-          io.unobserve(el);
-          drawn.add(el);
-        });
-        if (due.length) draw(due);
-      },
-      { rootMargin: '400px 0px' },
-    );
-    figures.forEach((f) => io.observe(f));
-    new MutationObserver(() => drawn.size && draw([...drawn])).observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['data-theme'],
-    });
   }
 </script>

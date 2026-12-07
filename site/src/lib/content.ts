@@ -108,6 +108,14 @@ export async function getStack() {
     .filter((c) => c.items.length > 0);
 }
 
+/** Blog series: id → display title and the slug of the series index post. */
+export const blogSeries: Record<string, { title: string; index: string }> = {
+  'llm-concepts': {
+    title: 'LLM concepts: from Transformers to agentic AI',
+    index: 'llm-concepts-transformers-to-agentic-ai',
+  },
+};
+
 export async function getPosts() {
   return (await getCollection('blog', (p) => import.meta.env.DEV || !p.data.draft)).sort(
     (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),

@@ -288,6 +288,32 @@
   transform: translateY(-2px);
 }
 
+/* ----------------------------- Mermaid diagrams ------------------------- */
+/* Used by components/MermaidDiagrams.astro (blog posts and roadmaps). */
+.mermaid-figure {
+  margin: 1.75rem 0;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--bg-elev);
+  padding: 1.25rem;
+  overflow-x: auto;
+}
+.mermaid-figure svg {
+  display: block;
+  margin-inline: auto;
+  max-width: 100%;
+  height: auto;
+}
+/* Source is shown (as code) until the diagram has rendered, or if JS is off. */
+pre.mermaid-src {
+  white-space: pre;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.mermaid-figure[data-rendered] pre.mermaid-src {
+  display: none;
+}
+
 /* ----------------------------- On this page ----------------------------- */
 /* Scroll-spy state set by components/TocSpy.astro. Pages may set --accent
    (roadmap tracks do); otherwise the gilded accent is used. */
