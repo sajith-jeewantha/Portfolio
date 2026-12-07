@@ -1,0 +1,111 @@
+---
+/**
+ * Series navigation for blog posts that set `series` + `seriesOrder`.
+ *  - variant "top": a collapsible list of every part, with the current one marked
+ *  - variant "end": previous / next part links
+ * The series index post is `seriesOrder: 0`; parts are numbered from 1.
+ */
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+import { blogSeries } from '../lib/content';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  posts: CollectionEntry<'blog'>[];
+  variant: 'top' | 'end';
+}
+
+const { post, posts, variant } = Astro.props;
+const id = post.data.series;
+const meta = id ? blogSeries[id] : undefined;
+if (id && !meta) throw new Error(`Blog series "${id}" is not registered in src/lib/content.ts`);
+
+const all = id ? posts.filter((p) => p.data.series === id).sort((a, b) => (a.data.seriesOrder ?? 99) - (b.data.seriesOrder ?? 99)) : [];
+const index = all.find((p) => p.data.seriesOrder === 0);
+const parts = all.filter((p) => p.data.seriesOrder !== 0);
+const pos = parts.findIndex((p) => p.id === post.id);
+const isIndex = post.data.seriesOrder === 0;
+const prev = pos > 0 ? parts[pos - 1] : isIndex ? undefined : index;
+const next = isIndex ? parts[0] : pos >= 0 ? parts[pos + 1] : undefined;
+---
+
+{
+  meta && variant === 'top' && (
+    <details class="series-box pane mx-auto mt-10 max-w-3xl" open={isIndex}>
+      <summary class="flex cursor-pointer items-center gap-3 p-4 sm:px-5">
+        <Icon name="list-ordered" class="text-gold" size="18" />
+        <span class="min-w-0 flex-1 text-sm">
+          <span class="block font-mono text-[11px] tracking-[0.14em] text-gold uppercase">
+            {isIndex ? `Series index · ${parts.length} parts` : `Series · part ${pos + 1} of ${parts.length}`}
+          </span>
+          <span class="block font-medium text-ink">{meta.title}</span>
+        </span>
+        <Icon name="chevron-down" class="series-chev text-muted" size="18" />
+      </summary>
+      <ol class="grid gap-0.5 border-t border-line px-4 py-3 text-sm sm:px-5">
+        {index && !isIndex && (
+          <li>
+            <a href={`/blog/${index.id}/`} class="flex gap-3 rounded-lg px-2 py-1.5 text-muted hover:bg-surface hover:text-ink">
+              <span class="w-6 flex-none text-right font-mono text-xs leading-5">0</span>
+              <span>Series overview</span>
+            </a>
+          </li>
+        )}
+        {parts.map((p, i) => (
+          <li>
+            <a
+              href={`/blog/${p.id}/`}
+              aria-current={p.id === post.id ? 'page' : undefined}
+              class="flex gap-3 rounded-lg px-2 py-1.5 text-muted hover:bg-surface hover:text-ink aria-[current=page]:bg-surface aria-[current=page]:font-semibold aria-[current=page]:text-ink"
+            >
+              <span class="w-6 flex-none text-right font-mono text-xs leading-5 text-gold">{i + 1}</span>
+              <span>{p.data.title}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </details>
+  )
+}
+
+{
+  meta && variant === 'end' && (prev || next) && (
+    <nav aria-label="Series navigation" class="mx-auto mt-16 max-w-3xl">
+      <p class="eyebrow mb-3">{meta.title}</p>
+      <div class="grid gap-4 sm:grid-cols-2">
+        {prev ? (
+          <a href={`/blog/${prev.id}/`} class="pane pane-hover p-5">
+            <span class="text-xs text-muted">← {prev.data.seriesOrder === 0 ? 'Series overview' : `Part ${parts.indexOf(prev) + 1}`}</span>
+            <span class="mt-1 block font-medium text-ink">{prev.data.title}</span>
+          </a>
+        ) : <span />}
+        {next && (
+          <a href={`/blog/${next.id}/`} class="pane pane-hover p-5 text-right">
+            <span class="text-xs text-muted">Part {parts.indexOf(next) + 1} →</span>
+            <span class="mt-1 block font-medium text-ink">{next.data.title}</span>
+          </a>
+        )}
+      </div>
+    </nav>
+  )
+}
+
+<style>
+  .series-box > summary {
+    list-style: none;
+  }
+  .series-box > summary::-webkit-details-marker {
+    display: none;
+  }
+  .series-chev {
+    transition: transform 0.2s ease;
+  }
+  .series-box[open] .series-chev {
+    transform: rotate(180deg);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .series-chev {
+      transition: none;
+    }
+  }
+</style>
