@@ -8,6 +8,7 @@ import Icon from '../../components/Icon.astro';
 import StageCard from '../../components/roadmaps/StageCard.astro';
 import References from '../../components/roadmaps/References.astro';
 import RoadmapScripts from '../../components/roadmaps/RoadmapScripts.astro';
+import MermaidDiagrams from '../../components/MermaidDiagrams.astro';
 import TocSpy from '../../components/TocSpy.astro';
 import { formatDate, profile, site } from '../../lib/content';
 import {
@@ -284,5 +285,6 @@ const jsonLd = {
   </article>
 
   <RoadmapScripts />
+  <MermaidDiagrams />
   <TocSpy />
 </BaseLayout>

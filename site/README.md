@@ -42,7 +42,7 @@ A fast, fully static site built with **Astro 7** and **Tailwind CSS 4**. All con
 - **Sections**: Bio / About (with a code "lab" window) · Experience (with an ML pipeline diagram) · Education & Certifications · Projects (with category filter) · Technology Stack · Blog · Scripture
 - **Ten hero art designs** to choose from (v1–v5 animated, v6–v10 static), all previewed side by side at `/design/`
 - **Scripture**: Catholic Bible verses on love, strength and relationship (Douay–Rheims, public domain)
-- **Blog** in Markdown with syntax highlighting, math (KaTeX), an "On this page" list that highlights the section you're reading, reading time, tags, RSS feed and drafts
+- **Blog** in Markdown with syntax highlighting, math (KaTeX), Mermaid diagrams, an "On this page" list that highlights the section you're reading, reading time, tags, RSS feed and drafts
 - **Roadmaps** (`/roadmaps/`): 12 career tracks for 2027 (Foundations → Deep Learning, Cloud & IAM, AI / Harness / Context Engineering and more), each with four stages, saved checklists, time estimates from your weekly hours, Mermaid diagrams, KaTeX math and verified references
 - **Connect links** with a name tooltip and the network's brand colour on hover, tuned for contrast in both themes
 - **Starry-sky background**: twinkling stars with faint constellation lines, small gold Latin crosses, a Star of Bethlehem and the occasional shooting star; they move away from the cursor (or a finger) and drift back
@@ -127,6 +127,7 @@ site/
     │   ├── SocialLink.astro  # "Connect" icon with tooltip + brand colour on hover
     │   ├── TocSpy.astro      # Highlights the current section in "On this page" (blog + roadmaps)
     │   ├── StarrySky.astro   # Animated background: stars, crosses, shooting stars, cursor push
+    │   ├── MermaidDiagrams.astro # Draws ```mermaid fences as themed diagrams (blog + roadmaps)
     │   ├── hero-art.ts       # Registry of hero art versions (used by Hero + /design)
     │   ├── RoseFrame.astro   # Shared frame + portrait for circular windows (v3–v5)
     │   ├── RoseWindow-v1.astro … RoseWindow-v10.astro # Hero art versions
@@ -352,6 +353,8 @@ Normal **Markdown**: lists, tables, links, images and code blocks.
 - Images: put them next to the post (e.g. `src/content/blog/images/`) and reference them with a relative path. They are optimised at build time.
 - Set `draft: false` to publish.
 - Math works in posts too: `$inline$` and `$$display$$` are rendered by KaTeX at build time.
+- **Series:** add `series: 'llm-concepts'` and `seriesOrder: N` to group posts. `seriesOrder: 0` is the series overview; parts are numbered from 1. Each post then shows a collapsible list of all parts and previous/next links, and its JSON-LD gets `isPartOf`. Register a new series (title + overview slug) in `blogSeries` in `src/lib/content.ts`; an unregistered id fails the build. To list series posts in reading order under the overview, give them the same day with descending times (e.g. `pubDate: 2026-12-07T11:58:00Z`, `…11:56:00Z`).
+- Diagrams work too: a code fence tagged `mermaid` becomes a themed diagram (see `MermaidDiagrams.astro`). Keep diagrams narrow enough for the reading column: prefer `flowchart TB`, and link whole subgraphs rather than nodes inside them, because Mermaid ignores a subgraph's `direction` when its nodes link outside it.
 
 ### Roadmaps
 
@@ -368,7 +371,7 @@ Notes:
 - Time estimates are `hours` per stage. The page turns them into weeks using the reader's chosen hours per week (default 10).
 - Track colours are the `--t-<id>` tokens in `src/styles/roadmaps.css`, checked for WCAG AA in both themes. A new track id must be added to the `trackId` enum in `src/content.config.ts`, given a colour, and placed on the hub map in `src/lib/roadmaps.ts`.
 - Roadmap pages default to the dark theme, with a softer slate canvas. A visitor's own theme choice still wins.
-- Mermaid is loaded only on pages that have diagrams, and each diagram is drawn when it scrolls near the viewport.
+- Mermaid is loaded only on pages that have diagrams, and each diagram is drawn when it scrolls near the viewport (`MermaidDiagrams.astro`, shared with blog posts).
 - When you update a track, change its `updated` date. The sitemap uses it as `<lastmod>`.
 
 ### Bible verses
@@ -513,7 +516,7 @@ What's built in:
 | Sitemap & robots | `/sitemap-index.xml` (auto-generated from your pages, with `<lastmod>` for blog posts and roadmaps) and `/robots.txt` pointing to it |
 | Structured data | JSON-LD `Person` (photo, job, employer, university, skills, social profiles) + `WebSite` on the home page; `BlogPosting` on posts; `CollectionPage` on `/roadmaps/` and `LearningResource` on each track |
 | Social previews | Open Graph + Twitter cards with a 1200×630 image, so links look good on LinkedIn, WhatsApp, X and Facebook. The home page uses the profile photo; the blog, every post, the roadmaps hub and every track get a generated card (see below) |
-| Performance | Static HTML on a CDN, a few KB of JavaScript (the starry sky is one small canvas script; Mermaid loads only on roadmap pages, when a diagram scrolls into view), self-hosted fonts, WebP images, lazy loading, immutable caching |
+| Performance | Static HTML on a CDN, a few KB of JavaScript (the starry sky is one small canvas script; Mermaid loads only on pages with diagrams, when a diagram scrolls into view), self-hosted fonts, WebP images, lazy loading, immutable caching |
 | Accessibility | One `<h1>` per page, `lang="en"`, alt text, skip link, keyboard focus, reduced motion |
 | Feeds | `/rss.xml` for the blog |
 
