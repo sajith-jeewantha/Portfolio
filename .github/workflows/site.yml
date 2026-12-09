@@ -1,8 +1,11 @@
 name: Site (Astro) — check & build
 
-# Runs only when changes land on master (a merged pull request or a direct push),
-# plus a manual "Run workflow" button in the Actions tab.
+# Runs on pull requests into master (checked before merging), again after
+# changes land on master, and from the manual "Run workflow" button.
 on:
+  pull_request:
+    branches: [master]
+    paths: ['site/**', '.github/workflows/site.yml']
   push:
     branches: [master]
     paths: ['site/**', '.github/workflows/site.yml']
