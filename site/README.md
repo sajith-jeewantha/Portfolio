@@ -47,6 +47,7 @@ A fast, fully static site built with **Astro 7** and **Tailwind CSS 4**. All con
 - **Roadmaps** (`/roadmaps/`): 12 career tracks for 2027 (Foundations → Deep Learning, Cloud & IAM, AI / Harness / Context Engineering and more), each with four stages, saved checklists, time estimates from your weekly hours, Mermaid diagrams, KaTeX math and verified references
 - **Connect links** with a name tooltip and the network's brand colour on hover, tuned for contrast in both themes
 - **Starry-sky background**: twinkling stars with faint constellation lines, small gold Latin crosses, a Star of Bethlehem and the occasional shooting star; they move away from the cursor (or a finger) and drift back. Shown on the homepage; roadmap and blog pages stay clear for reading
+- **Back-to-top button** on every page: appears after the first screen, with a thin gold ring showing how far you've scrolled (`src/components/BackToTop.astro`)
 - **Light / Dark / System** theme switch (dark by default), remembered per visitor, with no flash on load
 - **Content as data**: JSON files validated by schemas — a typo fails the build, never the live site
 - **Optimised images**: logos and photos are resized and converted to WebP at build time (a 112 KB PNG becomes about 3 KB)

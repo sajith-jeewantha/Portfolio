@@ -4,6 +4,7 @@ import { getImage } from 'astro:assets';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import StarrySky from '../components/StarrySky.astro';
+import BackToTop from '../components/BackToTop.astro';
 import { profile, site } from '../lib/content';
 import { avatar } from '../lib/avatar';
 
@@ -143,6 +144,7 @@ const ogAlt = ogImageAlt ?? (!ogImage && image === avatar ? `Portrait of ${profi
       <slot />
     </main>
     <Footer />
+    <BackToTop />
 
     <script>
       // Reveal-on-scroll (skipped entirely for reduced motion via CSS)
