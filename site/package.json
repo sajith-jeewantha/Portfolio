@@ -1,6 +1,6 @@
 {
   "name": "sajith-jeewantha-portfolio",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "private": true,
   "description": "Personal portfolio & blog of Sajith Jeewantha — Astro + Tailwind CSS",
   "type": "module",
@@ -16,6 +16,7 @@
     "astro": "astro",
     "icon": "node scripts/simple-icon.mjs",
     "photo": "node scripts/photo.mjs",
+    "hf": "node scripts/hf-snapshot.mjs",
     "deploy": "astro build && wrangler deploy",
     "cf:preview": "astro build && wrangler dev"
   },

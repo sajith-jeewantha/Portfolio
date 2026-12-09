@@ -5,6 +5,7 @@ import About from '../components/sections/About.astro';
 import Experience from '../components/sections/Experience.astro';
 import Education from '../components/sections/Education.astro';
 import Projects from '../components/sections/Projects.astro';
+import HuggingFace from '../components/sections/HuggingFace.astro';
 import Stack from '../components/sections/Stack.astro';
 import LatestPosts from '../components/sections/LatestPosts.astro';
 import Scripture from '../components/sections/Scripture.astro';
@@ -67,10 +68,11 @@ const jsonLd = {
   <div class="container-x"><VerseDivider id="phil-4-13" /></div>
   <About stats={stats} />
   <Experience />
-  <Education />
   <div class="container-x py-6"><VerseDivider id="prov-27-17" /></div>
   <Projects />
+  <HuggingFace />
   <Stack />
+  <Education />
   <LatestPosts posts={posts.slice(0, 3)} />
   <Scripture />
   <Contact />
