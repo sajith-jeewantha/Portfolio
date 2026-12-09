@@ -1,0 +1,13 @@
+# Code owners for this repository.
+# GitHub automatically requests a review from the owners below on every pull
+# request that changes matching files. Later lines take precedence.
+# Docs: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# Everything
+*                       @sajith-jeewantha
+
+# CI, scheduled rebuild and repository settings
+/.github/               @sajith-jeewantha
+
+# Deployment config (Cloudflare Workers)
+/site/wrangler.jsonc    @sajith-jeewantha
