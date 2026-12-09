@@ -26,7 +26,7 @@ This site is where I show my work, write about what I learn, and keep my study p
 **Highlights**
 
 - **"Cathedral Glass" design:** stained-glass colours, rose-window hero art drawn as a neural network, and a starry-sky homepage with gold crosses and shooting stars that move away from your cursor
-- **Comfortable reading:** dark theme by default with a Light / Dark / System switch; roadmaps and blog posts use a calm, clear background
+- **Comfortable reading:** follows your device's light or dark setting by default, with a Light / Dark / System switch; roadmaps and blog posts use a calm, clear background
 - **Rich posts:** syntax-highlighted code, math (KaTeX), Mermaid diagrams, a highlighted "On this page" list and series navigation
 - **Fast and accessible:** static HTML on a CDN, very little JavaScript, optimised images, keyboard-friendly, and respects reduced motion
 - **SEO built in:** sitemap with last-modified dates, RSS, JSON-LD structured data and generated social preview cards for every post and roadmap

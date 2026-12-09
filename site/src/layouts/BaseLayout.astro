@@ -21,7 +21,7 @@ interface Props {
   publishedTime?: Date;
   jsonLd?: Record<string, unknown>;
   noindex?: boolean;
-  /** Theme used when the visitor has not picked one. Dark by default (the starry sky is designed for it). */
+  /** Theme used when the visitor has not picked one. System by default: follows the device's light/dark setting. */
   defaultTheme?: 'light' | 'dark' | 'system';
   /** Animated starry sky: 'full' (default) or 'none' for reading pages (roadmaps, blog), which keep only the background glows. */
   sky?: 'full' | 'none';
@@ -39,7 +39,7 @@ const {
   publishedTime,
   jsonLd,
   noindex = false,
-  defaultTheme = 'dark',
+  defaultTheme = 'system',
   sky = 'full',
   section,
 } = Astro.props;

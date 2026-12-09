@@ -18,7 +18,7 @@ const countIn = (id: string) => projects.filter((p) => p.data.categories.include
 const searchText = (p: (typeof projects)[number]) =>
   [p.data.title, p.data.description, ...p.data.tech, ...p.data.features].join(' ').toLowerCase();
 
-const description = `All ${projects.length} projects by ${profile.name}: AI and machine learning, MCP servers for AI agents, Ballerina integration, backend systems, full-stack and mobile apps, and IoT.`;
+const description = `${projects.length} projects by ${profile.name}: AI, MCP servers for agents, Ballerina integration, backend systems, full-stack and mobile apps, and IoT.`;
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -51,7 +51,7 @@ const jsonLd = {
 
 <BaseLayout
   sky="none"
-  title="Projects"
+  title="Projects: AI, MCP & Ballerina"
   description={description}
   ogImage="/og/projects.png"
   ogImageAlt={`Projects by ${profile.name} — ${projects.length} projects in AI, MCP, Ballerina, backend and more`}
