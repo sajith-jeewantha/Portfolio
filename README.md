@@ -41,7 +41,7 @@ This site is where I show my work, write about what I learn, and keep my study p
 | Math and diagrams | [KaTeX](https://katex.org) (rendered at build time) and [Mermaid](https://mermaid.js.org) |
 | Social cards | [Satori](https://github.com/vercel/satori) and sharp, generated at build time |
 | Hosting | [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/) (static assets) |
-| CI | GitHub Actions: type and content check, then build, when changes are merged into `master` |
+| CI | GitHub Actions: type and content check, then build, on pull requests into `master` and again after merging |
 
 ## Repository layout
 
@@ -81,8 +81,8 @@ npm run check && npm run build
 
 ## How changes ship
 
-1. Work happens on a `feature/*` branch, and each change is a pull request. CI checks and builds after it is merged into `master`.
-2. Features are collected on a `release/vX.Y.Z` branch, which is merged into `master`.
+1. Work happens on a `feature/*` branch, and each change is a pull request.
+2. Features are collected on a `release/vX.Y.Z` branch, which is merged into `master`. CI checks and builds that pull request before merging, and again after.
 3. Merging into `master` deploys the live site to Cloudflare. A scheduled GitHub Actions job also rebuilds `master` on the 1st of every month (through a Cloudflare Deploy Hook) to refresh build-time data such as the Hugging Face cards.
 4. Each release is tagged (`vX.Y.Z`) and published on GitHub. The version lives in `site/package.json` and `site/src/data/site.json`, and the site footer shows it.
 
