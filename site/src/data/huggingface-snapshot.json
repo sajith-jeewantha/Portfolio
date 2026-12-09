@@ -1,0 +1,85 @@
+{
+  "user": "sajith-jeewantha",
+  "fetchedAt": "2026-12-09T07:22:52.973Z",
+  "models": [],
+  "datasets": [
+    {
+      "_id": "6b17e37a5e1820068dd80f6e",
+      "id": "sajith-jeewantha/ballerina-sft-prompts",
+      "author": "sajith-jeewantha",
+      "cardData": {
+        "license": "apache-2.0",
+        "language": [
+          "en"
+        ],
+        "pretty_name": "Ballerina SFT Prompts",
+        "size_categories": [
+          "1K<n<10K"
+        ],
+        "task_categories": [
+          "text-generation"
+        ],
+        "tags": [
+          "ballerina",
+          "code",
+          "programming-language",
+          "sft",
+          "instruction-tuning",
+          "prompts",
+          "synthetic"
+        ],
+        "configs": [
+          {
+            "config_name": "default",
+            "data_files": [
+              {
+                "split": "train",
+                "path": "data/*.jsonl"
+              }
+            ]
+          },
+          {
+            "config_name": "lib.http",
+            "data_files": [
+              {
+                "split": "train",
+                "path": "data/lib.http.jsonl"
+              }
+            ]
+          }
+        ]
+      },
+      "disabled": false,
+      "gated": false,
+      "lastModified": "2026-12-09T05:23:09.000Z",
+      "likes": 0,
+      "trendingScore": 0,
+      "private": false,
+      "sha": "37a5d510e788669243e9a353254f1c1a034f4d63",
+      "description": "\n\t\n\t\t\n\t\n\t\n\t\tBallerina SFT Prompts\n\t\n\nPrompts (instructions only, no answers) for supervised fine-tuning of a model that specialises in the\nBallerina programming language (Swan Lake).\nEach prompt is a realistic request a Ballerina developer would send to a coding assistant: write a service,\ncall an API, fix a compile error, explain a behaviour, choose a design, or work on an existing open-source\nBallerina project. Every prompt is tied to the exact pieces of Ballerina knowledge it needs, so the… See the full description on the dataset page: https://huggingface.co/datasets/sajith-jeewantha/ballerina-sft-prompts.",
+      "downloads": 0,
+      "tags": [
+        "task_categories:text-generation",
+        "language:en",
+        "license:apache-2.0",
+        "size_categories:1K<n<10K",
+        "format:json",
+        "modality:text",
+        "library:datasets",
+        "library:pandas",
+        "library:polars",
+        "library:mlcroissant",
+        "region:us",
+        "ballerina",
+        "code",
+        "programming-language",
+        "sft",
+        "instruction-tuning",
+        "prompts",
+        "synthetic"
+      ],
+      "createdAt": "2026-12-08T11:01:14.000Z",
+      "key": ""
+    }
+  ]
+}

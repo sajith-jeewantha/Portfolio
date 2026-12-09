@@ -1,5 +1,113 @@
 [
   {
+    "id": "ballerina-sft-dataset-pipeline",
+    "title": "Ballerina SFT Dataset Pipeline",
+    "year": 2026,
+    "status": "completed",
+    "icon": "database-zap",
+    "categories": ["ai", "ml", "data", "integration"],
+    "description": "Builds a grounded question-and-answer dataset for fine-tuning a small language model on the Ballerina language, using only official Ballerina sources. Every answer comes from the same source chunk as its question and cites its URL.",
+    "features": [
+      "Collects Ballerina by Example, the Learn docs and the language spec",
+      "Heading-aware chunking, questions and grounded answers with citations",
+      "Code in answers can be checked with the bal compiler",
+      "Every step tracked in SQLite, with token usage and cost",
+      "Resumable runs and an HTML progress report",
+      "Exports chat-format train/eval files for TRL, Axolotl and Unsloth"
+    ],
+    "tech": ["Python", "SQLite", "LLMs", "Ballerina", "SFT", "TRL"],
+    "links": [
+      { "type": "github", "label": "Source", "url": "https://github.com/sajith-jeewantha/ballerina-sft-dataset-pipeline" },
+      { "type": "website", "label": "Architecture", "url": "https://sajith-jeewantha.github.io/ballerina-sft-dataset-pipeline/architecture.html" }
+    ],
+    "featured": true,
+    "order": 1,
+    "visible": true
+  },
+  {
+    "id": "ballerina-ecosystem",
+    "title": "Ballerina Ecosystem Knowledge Graph",
+    "year": 2026,
+    "status": "completed",
+    "icon": "waypoints",
+    "categories": ["ai", "data", "integration"],
+    "description": "A knowledge graph of the Ballerina language and its ecosystem that drives fine-tuning dataset generation. Each node lists what the training data must cover, so no language feature is left out.",
+    "features": [
+      "Built from the language spec, platform modules, Ballerina by Example and Ballerina Central",
+      "Every node cites its sources; typed edges link related concepts",
+      "Validation, stats and JSON export from a Python CLI",
+      "Interactive graph viewer published on GitHub Pages"
+    ],
+    "tech": ["Python", "Knowledge Graphs", "Pydantic", "PyYAML", "Ballerina"],
+    "links": [
+      { "type": "github", "label": "Source", "url": "https://github.com/sajith-jeewantha/ballerina-ecosystem" },
+      { "type": "website", "label": "Graph viewer", "url": "https://sajith-jeewantha.github.io/ballerina-ecosystem/ballerina-graph/build/viewer.html" }
+    ],
+    "featured": true,
+    "order": 2,
+    "visible": true
+  },
+  {
+    "id": "fastmcp-servers",
+    "title": "FastMCP Servers",
+    "year": 2026,
+    "status": "completed",
+    "icon": "plug-zap",
+    "categories": ["ai", "agents", "api"],
+    "description": "Hotel discovery and reservation MCP servers built with FastMCP, with parallel Python and TypeScript implementations over one shared catalog, ready for any MCP-compatible AI agent.",
+    "features": [
+      "Tools for hotel search, stay-price estimates and room booking",
+      "Hotel and room resources plus a trip-planning prompt",
+      "stdio and Streamable HTTP transports",
+      "Test suites for both servers, run in GitHub Actions"
+    ],
+    "tech": ["MCP", "FastMCP", "Python", "TypeScript", "Node.js", "GitHub Actions"],
+    "links": [{ "type": "github", "label": "Source", "url": "https://github.com/sajith-jeewantha/fastmcp-servers" }],
+    "featured": true,
+    "order": 3,
+    "visible": true
+  },
+  {
+    "id": "sentiment-analyzer",
+    "title": "Sentiment Analyzer",
+    "year": 2026,
+    "status": "completed",
+    "icon": "message-square-heart",
+    "categories": ["ai", "integration", "api"],
+    "description": "A Ballerina HTTP service that uses an AI model to classify customer reviews as positive, negative or neutral, with a confidence score from 0.0 to 1.0.",
+    "features": [
+      "POST /analyze returns the sentiment and a confidence score",
+      "AI model provider connected through Ballerina",
+      "Typed request and response records",
+      "Credentials kept out of source control via configuration"
+    ],
+    "tech": ["Ballerina", "AI", "LLM", "REST API"],
+    "links": [{ "type": "github", "label": "Source", "url": "https://github.com/sajith-jeewantha/sentiment-analyzer" }],
+    "featured": true,
+    "order": 4,
+    "visible": true
+  },
+  {
+    "id": "products-api-ballerina",
+    "title": "Products API (Ballerina)",
+    "year": 2026,
+    "status": "completed",
+    "icon": "package",
+    "categories": ["integration", "api", "backend"],
+    "description": "A RESTful inventory API built with Ballerina and an H2 database over JDBC, with validated request fields and an automated test suite.",
+    "features": [
+      "Create, read, update and delete products, newest first",
+      "Length and range constraints on request fields",
+      "H2 in-memory database through JDBC",
+      "Test suite that starts the service and calls every endpoint"
+    ],
+    "tech": ["Ballerina", "REST API", "H2", "JDBC"],
+    "links": [{ "type": "github", "label": "Source", "url": "https://github.com/sajith-jeewantha/products_api_ballerina" }],
+    "featured": true,
+    "order": 5,
+    "visible": true
+  },
+  {
     "id": "api-shield-platform",
     "title": "API Shield Platform",
     "year": 2026,
@@ -21,7 +129,46 @@
       { "type": "post", "label": "Write-up", "url": "https://www.linkedin.com/posts/sajith-jeewantha_wso2-apigateway-springboot-ugcPost-7461151865762746369-CrNB" }
     ],
     "featured": true,
-    "order": 1,
+    "order": 6,
+    "visible": true
+  },
+  {
+    "id": "face-recognition",
+    "title": "Face Recognition",
+    "year": 2026,
+    "status": "completed",
+    "icon": "fingerprint",
+    "categories": ["ai", "ml"],
+    "description": "Face identification with InsightFace ArcFace embeddings: enroll people from a few reference photos, then recognise and label them in new images.",
+    "features": [
+      "Enrollment averages embeddings from several reference images",
+      "512-dimensional ArcFace embeddings (buffalo_l, ResNet-50 backbone)",
+      "Cosine-similarity threshold labels unknown faces",
+      "Runs on CPU, with a flag to switch to GPU"
+    ],
+    "tech": ["Python", "InsightFace", "ONNX Runtime", "OpenCV", "NumPy"],
+    "links": [{ "type": "github", "label": "Source", "url": "https://github.com/sajith-jeewantha/face-recognition" }],
+    "featured": false,
+    "order": 10,
+    "visible": true
+  },
+  {
+    "id": "visionface-detector",
+    "title": "VisionFace Detector",
+    "year": 2026,
+    "status": "completed",
+    "icon": "scan-face",
+    "categories": ["ai", "ml"],
+    "description": "Real-time face detection for images, video files and live webcam streams, built with Python and OpenCV.",
+    "features": [
+      "Detects faces in images, videos and webcam streams",
+      "Draws bounding boxes around detected faces",
+      "Lightweight and easy to extend"
+    ],
+    "tech": ["Python", "OpenCV", "NumPy"],
+    "links": [{ "type": "github", "label": "Source", "url": "https://github.com/sajith-jeewantha/visionface-detector" }],
+    "featured": false,
+    "order": 11,
     "visible": true
   },
   {
@@ -45,8 +192,129 @@
       { "type": "github", "label": "Source", "url": "https://github.com/sajith-jeewantha/Chat-Bot" },
       { "type": "docker", "label": "Docker Hub", "url": "https://hub.docker.com/r/sajithjeewantha/chat-bot" }
     ],
-    "featured": true,
-    "order": 2,
+    "featured": false,
+    "order": 12,
+    "visible": true
+  },
+  {
+    "id": "banking-platform",
+    "title": "Digital Banking Platform",
+    "year": 2026,
+    "status": "in-progress",
+    "icon": "landmark",
+    "categories": ["backend", "security", "api"],
+    "description": "A banking backend secured end to end with Choreo Identity Server and Choreo API Manager (formerly WSO2): OAuth2 and OpenID Connect login, JWT-protected APIs, and Spring Boot account and transaction services.",
+    "features": [
+      "OAuth2 / OpenID Connect application and users in Identity Server",
+      "APIs published and secured through API Manager",
+      "Account and transaction services with MySQL",
+      "Whole stack runs with Docker Compose"
+    ],
+    "tech": ["Spring Boot", "Java", "MySQL", "OAuth2", "JWT", "Choreo Identity Server", "Choreo API Manager", "Docker"],
+    "links": [{ "type": "github", "label": "Source", "url": "https://github.com/sajith-jeewantha/banking-platform" }],
+    "featured": false,
+    "order": 13,
+    "visible": true
+  },
+  {
+    "id": "commercehub-microservices",
+    "title": "CommerceHub Microservices",
+    "year": 2026,
+    "status": "in-progress",
+    "icon": "shopping-cart",
+    "categories": ["backend", "api"],
+    "description": "An e-commerce backend built as Spring Boot microservices, with service discovery, an API gateway, event messaging over RabbitMQ, Redis caching and JWT security.",
+    "features": [
+      "Eureka service registry and Spring Cloud Gateway routing",
+      "Event-driven communication with RabbitMQ",
+      "Redis caching and MySQL persistence",
+      "JWT authentication with Spring Security",
+      "Docker Compose setup and Swagger/OpenAPI docs"
+    ],
+    "tech": ["Java 17", "Spring Boot", "Spring Cloud", "RabbitMQ", "Redis", "MySQL", "Docker"],
+    "links": [{ "type": "github", "label": "Source", "url": "https://github.com/sajith-jeewantha/commercehub-microservices" }],
+    "featured": false,
+    "order": 14,
+    "visible": true
+  },
+  {
+    "id": "shopsphere-ecommerce",
+    "title": "ShopSphere",
+    "year": 2026,
+    "status": "completed",
+    "icon": "shopping-bag",
+    "categories": ["web", "full-stack"],
+    "description": "A full-stack e-commerce storefront: a TypeScript React client and an Express API, with a clean separation between UI, service layer and Docker-based deployment.",
+    "features": [
+      "Mobile-responsive catalog with category filtering",
+      "Product detail pages with stock-aware actions and deep links",
+      "REST API with consistent JSON responses and central error handling",
+      "Multi-service setup with Docker Compose"
+    ],
+    "tech": ["React", "TypeScript", "Vite", "Express", "Node.js", "Docker", "NGINX"],
+    "links": [{ "type": "github", "label": "Source", "url": "https://github.com/sajith-jeewantha/shopsphere-ecommerce" }],
+    "featured": false,
+    "order": 15,
+    "visible": true
+  },
+  {
+    "id": "spring-boot-redis-cache",
+    "title": "Spring Boot Redis Cache",
+    "year": 2026,
+    "status": "completed",
+    "icon": "zap",
+    "categories": ["backend", "devops"],
+    "description": "A Spring Boot service that demonstrates the cache-aside (lazy loading) pattern with Redis in front of a database, for lower latency and less database load.",
+    "features": [
+      "Checks Redis first and returns cache hits immediately",
+      "Loads from the database on a miss, then fills the cache",
+      "Clear walkthrough of the cache-aside flow"
+    ],
+    "tech": ["Java", "Spring Boot", "Redis"],
+    "links": [{ "type": "github", "label": "Source", "url": "https://github.com/sajith-jeewantha/spring-boot-redis-cache" }],
+    "featured": false,
+    "order": 16,
+    "visible": true
+  },
+  {
+    "id": "load-balancing-with-nginx",
+    "title": "Load Balancing with NGINX",
+    "year": 2026,
+    "status": "completed",
+    "icon": "split",
+    "categories": ["devops", "backend"],
+    "description": "NGINX as a reverse proxy that load-balances several Node.js (Express) servers running in Docker, with a small UI that shows which instance served each request.",
+    "features": [
+      "Four Express instances behind NGINX",
+      "Round-robin load balancing",
+      "UI shows the serving container and port",
+      "One-command start with Docker Compose"
+    ],
+    "tech": ["NGINX", "Node.js", "Express", "Docker", "Tailwind CSS"],
+    "links": [{ "type": "github", "label": "Source", "url": "https://github.com/sajith-jeewantha/load-balancing-with-nginx" }],
+    "featured": false,
+    "order": 17,
+    "visible": true
+  },
+  {
+    "id": "banking-system",
+    "title": "Banking System (Jakarta EE)",
+    "year": 2025,
+    "status": "completed",
+    "icon": "landmark",
+    "categories": ["backend", "web"],
+    "description": "A multi-module Jakarta EE banking application packaged as an EAR, with separate customer and admin web apps, EJB session beans and JPA persistence.",
+    "features": [
+      "Separate customer and admin modules, each with its own authentication",
+      "Deposits and transfers with confirmation steps",
+      "Scheduled transactions and interest calculation",
+      "Email notifications and monthly Excel reports",
+      "Hibernate with Ehcache second-level caching"
+    ],
+    "tech": ["Java", "Jakarta EE", "EJB", "JPA", "Hibernate", "JSP", "Apache POI", "Maven"],
+    "links": [{ "type": "github", "label": "Source", "url": "https://github.com/sajith-jeewantha/Banking-System" }],
+    "featured": false,
+    "order": 18,
     "visible": true
   },
   {
@@ -68,7 +336,86 @@
       { "type": "post", "label": "Write-up", "url": "https://www.linkedin.com/posts/sajith-jeewantha_java-jakartaee-microservices-activity-7412144535457157120-_FwJ" }
     ],
     "featured": false,
-    "order": 3,
+    "order": 19,
+    "visible": true
+  },
+  {
+    "id": "school-student-monitoring",
+    "title": "School Student Monitoring App",
+    "year": 2025,
+    "status": "completed",
+    "icon": "school",
+    "categories": ["mobile"],
+    "description": "An Android app that helps parents and teachers follow students: attendance, marks, notices, messaging and location on a map.",
+    "features": [
+      "Attendance and marks for each student",
+      "Notices, messaging and an inbox",
+      "Location tracking with a map view",
+      "Notebook, gallery and payments"
+    ],
+    "tech": ["Java", "Android SDK", "Google Maps"],
+    "links": [{ "type": "github", "label": "Source", "url": "https://github.com/sajith-jeewantha/Monitoring-Mechanism-for-School-Students" }],
+    "featured": false,
+    "order": 20,
+    "visible": true
+  },
+  {
+    "id": "temperature-humidity-monitoring",
+    "title": "Temperature & Humidity Monitoring",
+    "year": 2024,
+    "status": "completed",
+    "icon": "thermometer",
+    "categories": ["iot", "mobile", "backend"],
+    "description": "An IoT system where an ESP32 sends temperature and humidity readings over Wi-Fi to a Java backend, and a React Native app shows the data and device status.",
+    "features": [
+      "ESP32 posts sensor readings as JSON over HTTP",
+      "Java backend stores readings with Hibernate",
+      "Device status checks and updates",
+      "Expo React Native mobile app"
+    ],
+    "tech": ["ESP32", "Arduino (C++)", "Java", "Hibernate", "React Native", "Expo"],
+    "links": [{ "type": "github", "label": "Source", "url": "https://github.com/sajith-jeewantha/Temperature_And_Humidity_Monitoring_System" }],
+    "featured": false,
+    "order": 21,
+    "visible": true
+  },
+  {
+    "id": "chatter-hub",
+    "title": "Chatter Hub",
+    "year": 2024,
+    "status": "completed",
+    "icon": "messages-square",
+    "categories": ["mobile", "full-stack"],
+    "description": "A mobile chat app built with React Native and Expo, with a Java server for real-time messaging.",
+    "features": [
+      "Real-time chat between users",
+      "Cross-platform app for Android and iOS",
+      "Java backend server"
+    ],
+    "tech": ["React Native", "Expo", "Java", "JavaScript"],
+    "links": [{ "type": "github", "label": "Source", "url": "https://github.com/sajith-jeewantha/Chatter_Hub" }],
+    "featured": false,
+    "order": 22,
+    "visible": true
+  },
+  {
+    "id": "bookstore",
+    "title": "BookStore",
+    "year": 2024,
+    "status": "completed",
+    "icon": "book-open",
+    "categories": ["web", "full-stack"],
+    "description": "An online bookstore built with Java servlets, Hibernate and MySQL, with a shopping cart, advanced search, email verification and PayHere payments.",
+    "features": [
+      "Book catalog with advanced search",
+      "Shopping cart and order management",
+      "Sign-up with email verification",
+      "PayHere payment gateway integration"
+    ],
+    "tech": ["Java", "Servlets", "Hibernate", "MySQL", "JavaScript", "PayHere"],
+    "links": [{ "type": "github", "label": "Source", "url": "https://github.com/sajith-jeewantha/BookStore" }],
+    "featured": false,
+    "order": 23,
     "visible": true
   }
 ]

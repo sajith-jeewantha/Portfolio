@@ -1,4 +1,4 @@
-# Sajith Jeewantha — Portfolio v1.4.0
+# Sajith Jeewantha — Portfolio v1.5.0
 
 Personal portfolio, blog and career roadmaps of **Sajith Jeewantha**, Software Engineer — live at [sajithjeewantha.com](https://sajithjeewantha.com).
 
@@ -19,6 +19,7 @@ A fast, fully static site built with **Astro 7** and **Tailwind CSS 4**. All con
   - [Education](#education)
   - [Certifications](#certifications)
   - [Projects](#projects)
+  - [Hugging Face models & datasets](#hugging-face-models--datasets)
   - [Technology stack](#technology-stack)
   - [Blog posts](#blog-posts)
   - [Roadmaps](#roadmaps)
@@ -39,14 +40,15 @@ A fast, fully static site built with **Astro 7** and **Tailwind CSS 4**. All con
 
 ## Features
 
-- **Sections**: Bio / About (with a code "lab" window) · Experience (with an ML pipeline diagram) · Education & Certifications · Projects (with category filter) · Technology Stack · Blog · Scripture
+- **Sections**: Bio / About (with a code "lab" window) · Experience (with an ML pipeline diagram) · Projects (with category filter) · Hugging Face models & datasets · Technology Stack · Education & Certifications · Blog · Scripture
 - **Ten hero art designs** to choose from (v1–v5 animated, v6–v10 static), all previewed side by side at `/design/`
 - **Scripture**: Catholic Bible verses on love, strength and relationship (Douay–Rheims, public domain)
 - **Blog** in Markdown with syntax highlighting, math (KaTeX), Mermaid diagrams, an "On this page" list that highlights the section you're reading, reading time, tags, RSS feed and drafts
 - **Roadmaps** (`/roadmaps/`): 12 career tracks for 2027 (Foundations → Deep Learning, Cloud & IAM, AI / Harness / Context Engineering and more), each with four stages, saved checklists, time estimates from your weekly hours, Mermaid diagrams, KaTeX math and verified references
 - **Connect links** with a name tooltip and the network's brand colour on hover, tuned for contrast in both themes
 - **Starry-sky background**: twinkling stars with faint constellation lines, small gold Latin crosses, a Star of Bethlehem and the occasional shooting star; they move away from the cursor (or a finger) and drift back. Shown on the homepage; roadmap and blog pages stay clear for reading
-- **Light / Dark / System** theme switch (dark by default), remembered per visitor, with no flash on load
+- **Back-to-top button** on every page: appears after the first screen, with a thin gold ring showing how far you've scrolled (`src/components/BackToTop.astro`)
+- **Light / Dark / System** theme switch (follows the device by default), remembered per visitor, with no flash on load
 - **Content as data**: JSON files validated by schemas — a typo fails the build, never the live site
 - **Optimised images**: logos and photos are resized and converted to WebP at build time (a 112 KB PNG becomes about 3 KB)
 - **Zero icon fonts and very little JavaScript**: icons are inline SVG rendered at build time; Mermaid loads only on pages with diagrams, when a diagram scrolls into view
@@ -97,6 +99,7 @@ Run all commands from the `site/` folder.
 | `npm run icon -- pytorch` | Save a brand logo from Simple Icons into `src/assets/icons/`  |
 | `npm run cf:preview` | Build and serve exactly as Cloudflare will (`wrangler dev`) |
 | `npm run deploy` | Build and deploy to Cloudflare from your machine |
+| `npm run hf` | Refresh the Hugging Face fallback snapshot (`src/data/huggingface-snapshot.json`) |
 | `npm run photo -- <file>` | Convert a photo (incl. iPhone HEIC) to a web-ready JPEG, metadata removed |
 | `npm run astro -- --help` | Any other Astro CLI command                                   |
 
@@ -308,9 +311,27 @@ Run `npm run dev` while editing. If something is wrong, the terminal shows exact
 ```
 
 - `status`: `completed`, `in-progress` or `published`
-- `categories`: ids from `project-categories.json` (these become the filter buttons)
+- `categories`: ids from `project-categories.json` (these become the filter buttons on `/projects/`)
 - `links[].type`: `github`, `website`, `post`, `docker`, `video` or `other` (sets the icon)
 - `icon`: any [Lucide icon](https://lucide.dev/icons) name
+- `featured`: `true` puts the project on the **homepage** (sorted by `order`; six fit the 3-column grid nicely). Every visible project also appears on the projects page.
+
+**Where projects appear**
+
+- **Homepage → Projects:** only `featured` projects, then an "Explore all N projects" button.
+- **`/projects/`** (`src/pages/projects/index.astro`): every visible project, grouped by `year` (newest first), with a search box (name, description, features and tech), category filters with counts, and a "Featured only" toggle. The filters are kept in the URL (`?category=ai&q=react&featured=1`), so a filtered view can be shared. The page has its own social card (`/og/projects.png`) and JSON-LD (`ItemList` of `SoftwareSourceCode`). Both use the shared `src/components/ProjectCard.astro`.
+
+**Categories** (`src/data/project-categories.json`): `{ "id", "label", "icon", "order" }`. `order` sets the filter order (lower first); a category with no projects is hidden. A project that uses an unknown category id fails the build.
+
+### Hugging Face models & datasets
+
+The homepage section **04 · Models & datasets** lists your latest public Hugging Face repos: the newest **2 models** and newest **2 datasets**, in two columns. A column with more than 2 shows "latest 2 of N" and a "View all" link to the full list on Hugging Face. An empty column shows a "No public … yet" placeholder, and the whole section hides if you have nothing public.
+
+- **Where the data comes from:** `src/lib/huggingface.ts` calls the public Hub API (`/api/models` and `/api/datasets` with `author=<you>`) **at build time**. Visitors never call Hugging Face; the cards are plain HTML. Your username is read from the Hugging Face link in `profile.json` → `socials`.
+- **Freshness:** the cards update whenever the site is rebuilt (downloads, likes, new repos): after every merge to `master`, and once a month by the [scheduled rebuild](#scheduled-rebuild-monthly).
+- **Fallback:** if the Hub can't be reached during a build, the section uses `src/data/huggingface-snapshot.json`. Refresh it now and then with `npm run hf`.
+- **Card content:** title (the card's `pretty_name` or the repo name), repo ID, a short description from the card, task, size (datasets), library (models), language, up to 5 tags, license, downloads and likes (only when above zero), last-updated date and a link.
+- **Change how many are shown:** `LATEST` at the top of `src/components/sections/HuggingFace.astro`.
 
 ### Technology stack
 
@@ -497,12 +518,12 @@ The switch in the header has three states:
 | Option | Behaviour                                                      |
 | ------ | -------------------------------------------------------------- |
 | ☀ Light  | Always light                                                 |
-| ☾ Dark   | Always dark (default for new visitors)                       |
-| 🖥 System | Follows the OS setting and updates live when it changes      |
+| ☾ Dark   | Always dark                                                  |
+| 🖥 System | Follows the OS setting and updates live when it changes (default for new visitors) |
 
 The choice is saved in `localStorage`. A small inline script in `BaseLayout.astro` applies the theme before the page paints, so there is no flash.
 
-New visitors get **dark**, which the starry sky is designed for; a saved choice always wins. A page can choose a different starting theme with `<BaseLayout defaultTheme="light">` (or `"system"`). The browser's address-bar colour (`theme-color`) follows the active theme. Roadmap pages use a softer slate canvas for long reading (`<BaseLayout section="roadmaps">`).
+New visitors get **System**: the site follows their device's light or dark setting, and switches live if the device changes (for example at sunset). A saved choice always wins. A page can choose a different starting theme with `<BaseLayout defaultTheme="dark">` (or `"light"`). The browser's address-bar colour (`theme-color`) follows the active theme. Roadmap pages use a softer slate canvas for long reading (`<BaseLayout section="roadmaps">`).
 
 ## SEO
 
@@ -592,6 +613,24 @@ Every branch and pull request gets its own preview URL (shown on the GitHub pull
 
 Edit content → commit → push. Pull requests get a preview URL; merging to `master` deploys to production in about a minute. `.github/workflows/site.yml` also type-checks and builds every PR, so broken content never reaches `master`.
 
+### Scheduled rebuild (monthly)
+
+Some content is fetched **at build time** (the homepage's Hugging Face models and datasets), so it only changes when the site rebuilds. `.github/workflows/scheduled-rebuild.yml` asks Cloudflare to rebuild `master` on the **1st of every month at 03:00 UTC** (08:30 in Sri Lanka). It uses a Workers Builds **Deploy Hook**, so Cloudflare runs its normal build with your existing Git connection and build settings. **No Cloudflare API token is needed.**
+
+**One-time setup:**
+
+1. **Cloudflare:** Workers & Pages → `my-portfolio` → **Settings** → **Builds** → **Deploy Hooks** → enter a name (e.g. *Monthly rebuild*), choose branch **`master`**, **Create**, and copy the URL.
+2. **GitHub:** the repository → **Settings** → **Secrets and variables** → **Actions** → **New repository secret** → name `CLOUDFLARE_DEPLOY_HOOK_URL`, value: the URL.
+
+**Using it:**
+
+- **Run it any time:** GitHub → **Actions** → *Scheduled rebuild* → **Run workflow** (handy right after publishing a new model or dataset).
+- **Check a run:** the run summary shows the Cloudflare build ID. In Cloudflare's build history these builds are labelled as triggered by the deploy hook.
+- **If a build fails:** nothing is deployed and the live site stays as it is. If Hugging Face itself is down, the build uses the saved snapshot instead.
+- **Keep the URL secret:** anyone with it can trigger rebuilds. If it leaks, delete the hook in Cloudflare, create a new one and update the secret.
+- **Scheduled runs only start once the workflow is on `master`.** GitHub may run them a little late at busy times, and pauses scheduled workflows in a public repository after 60 days with no activity (it emails you first; re-enable it on the Actions tab).
+- **Change the timing:** edit the `cron` line in the workflow (e.g. `0 3 * * 1` for every Monday).
+
 ### Response headers
 
 `public/_headers` adds security headers (HSTS, `nosniff`, frame protection, referrer and permissions policies) and long-term caching for fingerprinted assets in `/_astro/`.
@@ -643,4 +682,4 @@ Once v1 is live, the old Cloud Run service, Artifact Registry repository, Terraf
 
 ---
 
-© Sajith Jeewantha · v1.4.0
+© Sajith Jeewantha · v1.5.0

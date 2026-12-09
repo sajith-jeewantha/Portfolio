@@ -1,0 +1,187 @@
+---
+/**
+ * "Back to top" button, bottom-right on every page.
+ *  - Fades in after the first screen of scrolling; hidden near the top.
+ *  - A thin gold ring around it fills as you read down the page.
+ *  - Smooth scroll (instant for reduced motion). From the keyboard, focus then
+ *    moves to the top of the page so the next Tab starts there.
+ */
+import Icon from './Icon.astro';
+
+const R = 20; // ring radius in a 44×44 box
+const CIRC = 2 * Math.PI * R;
+---
+
+<button type="button" class="back-to-top" aria-label="Back to top" data-tip-left="Back to top" hidden>
+  <svg class="btt-ring" viewBox="0 0 44 44" aria-hidden="true">
+    <circle class="btt-track" cx="22" cy="22" r={R} />
+    <circle class="btt-fill" cx="22" cy="22" r={R} style={`stroke-dasharray: ${CIRC}; stroke-dashoffset: ${CIRC}`} />
+  </svg>
+  <Icon name="arrow-up" size="18" />
+</button>
+
+<style>
+  .back-to-top {
+    position: fixed;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    z-index: 40;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface-strong);
+    color: var(--ink);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    cursor: pointer;
+    /* Hidden (and out of the Tab order) until .show; visibility switches
+       after the fade-out so the button can fade without staying focusable */
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(8px);
+    pointer-events: none;
+    transition:
+      opacity 0.25s ease,
+      transform 0.25s ease,
+      visibility 0s linear 0.25s,
+      border-color 0.2s ease,
+      color 0.2s ease;
+  }
+  /* Without JavaScript the button stays hidden */
+  .back-to-top[hidden] {
+    display: none;
+  }
+  .back-to-top.show {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    transition-delay: 0s;
+  }
+  .back-to-top:hover,
+  .back-to-top:focus-visible {
+    border-color: color-mix(in oklab, var(--gold) 60%, var(--line));
+    color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  /* Progress ring (btt- prefix: Tailwind has its own .ring utility) */
+  .btt-ring {
+    position: absolute;
+    inset: -1px;
+    width: calc(100% + 2px);
+    height: calc(100% + 2px);
+    transform: rotate(-90deg);
+    pointer-events: none;
+  }
+  .btt-ring circle {
+    fill: none;
+    stroke-width: 1.75;
+  }
+  .btt-track {
+    stroke: transparent;
+  }
+  .btt-fill {
+    stroke: var(--gold);
+    stroke-linecap: round;
+    opacity: 0.85;
+    transition: stroke-dashoffset 0.1s linear;
+  }
+
+  /* Tooltip to the left, so it never runs off the screen edge */
+  .back-to-top::after {
+    content: attr(data-tip-left);
+    position: absolute;
+    right: calc(100% + 10px);
+    top: 50%;
+    transform: translate(4px, -50%);
+    padding: 0.35rem 0.6rem;
+    border-radius: 0.5rem;
+    background: var(--ink);
+    color: var(--bg);
+    font: 500 0.75rem/1 var(--font-sans);
+    white-space: nowrap;
+    box-shadow: var(--shadow);
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      opacity 0.15s ease,
+      transform 0.15s ease;
+  }
+  .back-to-top:hover::after,
+  .back-to-top:focus-visible::after {
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
+  /* Touch screens: no hover tooltip */
+  @media (hover: none) {
+    .back-to-top::after {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .back-to-top,
+    .back-to-top::after,
+    .btt-fill {
+      transition: none;
+    }
+    .back-to-top:hover,
+    .back-to-top:focus-visible {
+      transform: none;
+    }
+  }
+  /* Focus lands on <main> after a keyboard jump to the top; no outline around the whole page */
+  :global(#main[tabindex='-1']:focus) {
+    outline: none;
+  }
+
+  @media print {
+    .back-to-top {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.back-to-top');
+  const fill = btn?.querySelector<SVGCircleElement>('.btt-fill');
+  if (btn && fill) {
+    const circ = 2 * Math.PI * 20;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    btn.hidden = false;
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const progress = max > 0 ? Math.min(1, scrollY / max) : 0;
+      fill.style.strokeDashoffset = String(circ * (1 - progress));
+      btn.classList.toggle('show', scrollY > innerHeight * 0.8);
+    };
+    const queue = () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(update);
+      }
+    };
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue);
+    update();
+
+    btn.addEventListener('click', (e) => {
+      window.scrollTo({ top: 0, behavior: reduce.matches ? 'auto' : 'smooth' });
+      // Keyboard activation (detail 0): move focus to the top so the next Tab starts there
+      if (e.detail === 0) {
+        const main = document.getElementById('main');
+        if (main) {
+          main.setAttribute('tabindex', '-1');
+          main.focus({ preventScroll: true });
+        }
+      }
+    });
+  }
+</script>

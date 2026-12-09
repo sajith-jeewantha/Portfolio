@@ -1,0 +1,176 @@
+---
+/**
+ * "Models & datasets": the latest public Hugging Face models and datasets,
+ * loaded at build time (see src/lib/huggingface.ts).
+ *
+ * Two columns, Models | Datasets, each showing the newest LATEST repos, with a
+ * "View all" link when there are more. An empty column shows a quiet
+ * placeholder; the section is hidden only when there's nothing public at all.
+ */
+import Icon from '../Icon.astro';
+import SectionHeading from '../SectionHeading.astro';
+import { formatDate } from '../../lib/content';
+import { getHuggingFace, HF_KINDS, type HfKind } from '../../lib/huggingface';
+
+/** How many of each kind to show. */
+const LATEST = 2;
+
+const hf = await getHuggingFace();
+const columns = hf ? HF_KINDS.map((kind) => ({ kind, total: hf.repos[kind].length, latest: hf.repos[kind].slice(0, LATEST) })) : [];
+const anything = columns.some((c) => c.total > 0);
+
+const kindMeta: Record<HfKind, { label: string; singular: string; icon: string }> = {
+  models: { label: 'Models', singular: 'model', icon: 'box' },
+  datasets: { label: 'Datasets', singular: 'dataset', icon: 'database' },
+};
+const compact = new Intl.NumberFormat('en', { notation: 'compact' });
+---
+
+{
+  hf && anything && (
+    <section id="huggingface" class="container-x py-20" aria-labelledby="huggingface-title">
+      <SectionHeading
+        id="huggingface-title"
+        index="04"
+        eyebrow="Hugging Face"
+        title="Models &"
+        accent="datasets."
+        description="My latest open models and datasets on the Hugging Face Hub."
+      />
+
+      <div class="grid gap-10 lg:grid-cols-2 lg:gap-8">
+        {columns.map(({ kind, total, latest }) => (
+          <div class="flex flex-col" data-reveal>
+            <h3 class="mb-4 flex items-center gap-2 text-lg font-semibold text-ink">
+              <span class="grid size-8 place-items-center rounded-lg bg-gold-soft text-gold">
+                <Icon name={kindMeta[kind].icon} size="16" />
+              </span>
+              {kindMeta[kind].label}
+              <span class="ml-auto font-mono text-xs font-normal text-muted">
+                {total > LATEST ? `latest ${LATEST} of ${total}` : total > 0 ? `${total}` : ''}
+              </span>
+            </h3>
+
+            {latest.length > 0 ? (
+              <ul class="grid gap-5">
+                {latest.map((r) => (
+                  <li>
+                    <article class="pane pane-hover flex h-full flex-col p-5 sm:p-6">
+                      <div class="flex items-start gap-4">
+                        <span class="hf-badge grid size-11 flex-none place-items-center rounded-xl" aria-hidden="true">
+                          <Icon name="si:huggingface" size="22" />
+                        </span>
+                        <div class="min-w-0 flex-1">
+                          <h4 class="font-display text-xl leading-tight font-semibold text-ink">{r.title}</h4>
+                          <p class="mt-1 truncate font-mono text-[11px] text-muted" title={r.id}>{r.id}</p>
+                        </div>
+                        {r.license && (
+                          <span class="chip hidden flex-none font-mono sm:inline-flex" title="License">
+                            <Icon name="scale" /> {r.license}
+                          </span>
+                        )}
+                      </div>
+
+                      {r.description && <p class="mt-4 line-clamp-3 text-sm leading-relaxed text-muted">{r.description}</p>}
+
+                      <ul class="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 text-sm" aria-label="Details">
+                        {r.task && (
+                          <li class="flex items-center gap-1.5">
+                            <Icon name="sparkles" class="text-gold" /> {r.task}
+                          </li>
+                        )}
+                        {r.size && (
+                          <li class="flex items-center gap-1.5">
+                            <Icon name="rows-3" class="text-gold" /> {r.size}
+                          </li>
+                        )}
+                        {r.library && (
+                          <li class="flex items-center gap-1.5">
+                            <Icon name="box" class="text-gold" /> {r.library}
+                          </li>
+                        )}
+                        {r.languages.length > 0 && (
+                          <li class="flex items-center gap-1.5">
+                            <Icon name="languages" class="text-gold" /> {r.languages.map((l) => l.toUpperCase()).join(', ')}
+                          </li>
+                        )}
+                      </ul>
+
+                      {r.tags.length > 0 && (
+                        <ul class="mt-4 flex flex-wrap gap-1.5" aria-label="Tags">
+                          {r.tags.slice(0, 5).map((t) => (
+                            <li class="rounded-md border border-line bg-elev px-2 py-0.5 font-mono text-[11px] text-text">#{t}</li>
+                          ))}
+                        </ul>
+                      )}
+
+                      <div class="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5">
+                        <p class="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px] text-muted">
+                          {r.downloads > 0 && (
+                            <span title="Downloads (last 30 days)">
+                              <Icon name="download" /> {compact.format(r.downloads)}
+                            </span>
+                          )}
+                          {r.likes > 0 && (
+                            <span title="Likes">
+                              <Icon name="heart" /> {compact.format(r.likes)}
+                            </span>
+                          )}
+                          <span title="Last updated">
+                            <Icon name="calendar" /> <time datetime={r.updated.toISOString()}>{formatDate(r.updated)}</time>
+                          </span>
+                        </p>
+                        <a
+                          href={r.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="inline-flex items-center gap-1.5 rounded-lg border border-line-strong px-3 py-1.5 text-sm font-medium text-ink transition-colors hover:border-gold hover:text-lapis"
+                        >
+                          View <Icon name="arrow-up-right" />
+                          <span class="sr-only">{r.title} on Hugging Face</span>
+                        </a>
+                      </div>
+                    </article>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <div class="grid flex-1 place-items-center rounded-2xl border border-dashed border-line-strong p-8 text-center">
+                <div>
+                  <Icon name={kindMeta[kind].icon} class="mx-auto text-muted" size="24" />
+                  <p class="mt-3 font-medium text-ink">No public {kindMeta[kind].singular}s yet</p>
+                  <p class="mt-1 text-sm text-muted">New {kindMeta[kind].singular}s will appear here automatically.</p>
+                </div>
+              </div>
+            )}
+
+            {total > LATEST && (
+              <a
+                href={hf.listUrl[kind]}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-4 inline-flex items-center gap-1.5 self-start text-sm font-medium text-muted underline-offset-4 hover:text-ink hover:underline"
+              >
+                View all {total} {kindMeta[kind].label.toLowerCase()} <Icon name="arrow-right" />
+              </a>
+            )}
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-10 flex justify-center" data-reveal>
+        <a href={hf.profileUrl} target="_blank" rel="noopener noreferrer" class="btn-ghost">
+          <Icon name="si:huggingface" /> My Hugging Face profile <Icon name="arrow-up-right" />
+        </a>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  /* Soft Hugging Face yellow behind the logo, readable in both themes */
+  .hf-badge {
+    background: color-mix(in oklab, #ffd21e 22%, var(--bg-elev));
+    color: color-mix(in oklab, #ffd21e 55%, var(--ink));
+  }
+</style>

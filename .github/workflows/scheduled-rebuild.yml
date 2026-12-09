@@ -1,0 +1,62 @@
+name: Scheduled rebuild (refresh Hugging Face data)
+
+# Once a month, ask Cloudflare to rebuild and deploy `master` through a Workers
+# Builds Deploy Hook. The site is rebuilt from the code that's already live, so
+# the only change is fresh build-time data (the homepage's Hugging Face models
+# and datasets). Cloudflare runs its normal build; if it fails, nothing is
+# deployed and the live site stays as it is.
+#
+# One-time setup (see site/README.md → "Scheduled rebuild"):
+#   1. Cloudflare → Workers & Pages → my-portfolio → Settings → Builds →
+#      Deploy Hooks → create a hook for branch `master`, copy the URL.
+#   2. GitHub → Settings → Secrets and variables → Actions → new repository
+#      secret CLOUDFLARE_DEPLOY_HOOK_URL = that URL.
+
+on:
+  schedule:
+    # 03:00 UTC on the 1st of every month (08:30 in Sri Lanka).
+    # Scheduled runs only start once this file is on the default branch (master).
+    - cron: '0 3 1 * *'
+  # "Run workflow" button on the Actions tab, e.g. right after publishing a new model
+  workflow_dispatch:
+
+# The job only sends one HTTP request; it needs no access to the repository.
+permissions: {}
+
+concurrency:
+  group: scheduled-rebuild
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    name: Trigger Cloudflare build of master
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Call the Deploy Hook
+        env:
+          HOOK_URL: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$HOOK_URL" ]; then
+            echo "::error::The CLOUDFLARE_DEPLOY_HOOK_URL secret is not set. See site/README.md → Scheduled rebuild."
+            exit 1
+          fi
+
+          # The hook URL is the credential: never print it.
+          if ! response=$(curl --silent --show-error --fail-with-body --max-time 30 -X POST "$HOOK_URL"); then
+            echo "::error::Cloudflare rejected the request: $response"
+            exit 1
+          fi
+          if ! echo "$response" | grep -Eq '"success"[[:space:]]*:[[:space:]]*true'; then
+            echo "::error::Cloudflare did not start a build: $response"
+            exit 1
+          fi
+
+          build=$(echo "$response" | grep -Eo '"build_uuid"[[:space:]]*:[[:space:]]*"[^"]+"' | cut -d'"' -f4)
+          echo "Cloudflare started build ${build:-(id not returned)} for master."
+          {
+            echo "### Cloudflare rebuild started"
+            echo ""
+            echo "- Build: \`${build:-unknown}\`"
+            echo "- Follow it in Cloudflare → Workers & Pages → my-portfolio → Deployments / Builds."
+          } >> "$GITHUB_STEP_SUMMARY"

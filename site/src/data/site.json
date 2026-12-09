@@ -1,5 +1,5 @@
 {
-  "version": "1.4.0",
+  "version": "1.5.0",
   "heroArt": "v4",
   "url": "https://sajithjeewantha.com",
   "title": "Sajith Jeewantha | Software Engineer",
@@ -34,9 +34,9 @@
   "nav": [
     { "label": "About", "href": "/#about" },
     { "label": "Experience", "href": "/#experience" },
-    { "label": "Education", "href": "/#education" },
-    { "label": "Projects", "href": "/#projects" },
+    { "label": "Projects", "href": "/projects/" },
     { "label": "Stack", "href": "/#stack" },
+    { "label": "Education", "href": "/#education" },
     { "label": "Roadmaps", "href": "/roadmaps/" },
     { "label": "Blog", "href": "/blog/" }
   ]

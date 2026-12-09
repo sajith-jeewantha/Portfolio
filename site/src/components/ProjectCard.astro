@@ -1,0 +1,104 @@
+---
+/**
+ * One project card, shared by the homepage "Projects" section and /projects.
+ *  - `tone` picks the stained-glass colour of the icon arch (cycles).
+ *  - `compact` shows at most 3 features (the full list page has many cards).
+ *  - `showFeatured` adds a "Featured" badge to featured projects.
+ */
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  tone?: number;
+  compact?: boolean;
+  showFeatured?: boolean;
+}
+
+const { project, tone = 0, compact = false, showFeatured = false } = Astro.props;
+const p = project.data;
+
+const linkIcon: Record<string, string> = {
+  github: 'ri:github-fill',
+  website: 'globe',
+  post: 'file-text',
+  docker: 'container',
+  video: 'ri:youtube-fill',
+  other: 'link',
+};
+const statusLabel = { completed: 'Completed', 'in-progress': 'In progress', published: 'Published' } as const;
+const tones = [
+  'bg-lapis-soft text-lapis',
+  'bg-ruby-soft text-ruby',
+  'bg-emerald-soft text-emerald',
+  'bg-amethyst-soft text-amethyst',
+  'bg-gold-soft text-gold',
+];
+const features = compact ? p.features.slice(0, 3) : p.features;
+---
+
+<article class="pane pane-hover group flex h-full flex-col overflow-hidden">
+  <div class="relative flex items-end justify-between gap-3 border-b border-line px-6 pt-6 pb-5">
+    <span class:list={['arch grid size-14 place-items-center pt-1.5', tones[tone % tones.length]]}>
+      <Icon name={p.icon} size="26" />
+    </span>
+    <div class="flex flex-wrap justify-end gap-1.5">
+      {
+        showFeatured && p.featured && (
+          <span class="chip border-gold/40 bg-gold-soft text-gold">
+            <Icon name="star" /> Featured
+          </span>
+        )
+      }
+      <span class:list={['chip', p.status === 'in-progress' ? 'border-emerald/40 bg-emerald-soft text-emerald' : 'border-gold/40 bg-gold-soft text-gold']}>
+        <Icon name={p.status === 'in-progress' ? 'loader' : 'check'} />
+        {statusLabel[p.status]}
+      </span>
+      <span class="chip font-mono">{p.year}</span>
+    </div>
+  </div>
+
+  <div class="flex flex-1 flex-col p-6">
+    <h3 class="font-display text-2xl font-semibold">{p.title}</h3>
+    <p class="mt-3 text-sm leading-relaxed text-muted">{p.description}</p>
+
+    {
+      features.length > 0 && (
+        <ul class="mt-5 grid gap-2 text-sm" aria-label="Key features">
+          {features.map((f) => (
+            <li class="flex items-start gap-2">
+              <Icon name="sparkle" class="mt-1 text-gold" />
+              <span>{f}</span>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+
+    {
+      p.tech.length > 0 && (
+        <ul class="mt-5 flex flex-wrap gap-1.5" aria-label="Technologies">
+          {p.tech.map((t) => (
+            <li class="rounded-md border border-line bg-elev px-2 py-0.5 font-mono text-[11px] text-text">{t}</li>
+          ))}
+        </ul>
+      )
+    }
+
+    <div class="mt-auto flex flex-wrap gap-2 pt-6">
+      {
+        p.links.map((l) => (
+          <a
+            href={l.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 rounded-lg border border-line-strong px-3 py-1.5 text-sm font-medium text-ink transition-colors hover:border-gold hover:text-lapis"
+          >
+            <Icon name={linkIcon[l.type]} /> {l.label}
+            <span class="sr-only">— {p.title}</span>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</article>

@@ -4,7 +4,7 @@
 
 Source code for **[sajithjeewantha.com](https://sajithjeewantha.com)**: my personal portfolio, blog and career roadmaps. It's a fast, fully static site built with **Astro** and **Tailwind CSS**. All content lives in this repository as JSON and Markdown, with no database and no server.
 
-**Current version: v1.4.0** · [Releases](https://github.com/sajith-jeewantha/Portfolio/releases)
+**Current version: v1.5.0** · [Releases](https://github.com/sajith-jeewantha/Portfolio/releases)
 
 ---
 
@@ -18,14 +18,15 @@ This site is where I show my work, write about what I learn, and keep my study p
 
 | Section | What you'll find |
 | --- | --- |
-| **[Home](https://sajithjeewantha.com/)** | About, experience, education and certifications, projects (with a category filter), technology stack, latest posts and contact links |
+| **[Home](https://sajithjeewantha.com/)** | About, experience, featured projects, my latest Hugging Face models and datasets, technology stack, education and certifications, latest posts and contact links |
+| **[Projects](https://sajithjeewantha.com/projects/)** | All my projects (AI and MCP, Ballerina integration, backend, full-stack, mobile and IoT), grouped by year, with search and category filters. The homepage shows the featured ones. |
 | **[Roadmaps](https://sajithjeewantha.com/roadmaps/)** | 12 career tracks for 2027, from math foundations and cloud IAM to training LLMs, AI engineering and harness engineering. Each has four stages, checklists saved in your browser, time estimates based on your weekly hours, diagrams and verified references. |
 | **[Blog](https://sajithjeewantha.com/blog/)** | Notes and articles, including a 14-part series, *[From Transformers to agentic AI](https://sajithjeewantha.com/blog/llm-concepts-transformers-to-agentic-ai/)* (Transformers, BERT, LoRA, RAG, GraphRAG, MCP, A2A, Agent Skills, Qwen 4 and more). Also available as an [RSS feed](https://sajithjeewantha.com/rss.xml). |
 
 **Highlights**
 
 - **"Cathedral Glass" design:** stained-glass colours, rose-window hero art drawn as a neural network, and a starry-sky homepage with gold crosses and shooting stars that move away from your cursor
-- **Comfortable reading:** dark theme by default with a Light / Dark / System switch; roadmaps and blog posts use a calm, clear background
+- **Comfortable reading:** follows your device's light or dark setting by default, with a Light / Dark / System switch; roadmaps and blog posts use a calm, clear background
 - **Rich posts:** syntax-highlighted code, math (KaTeX), Mermaid diagrams, a highlighted "On this page" list and series navigation
 - **Fast and accessible:** static HTML on a CDN, very little JavaScript, optimised images, keyboard-friendly, and respects reduced motion
 - **SEO built in:** sitemap with last-modified dates, RSS, JSON-LD structured data and generated social preview cards for every post and roadmap
@@ -40,7 +41,7 @@ This site is where I show my work, write about what I learn, and keep my study p
 | Math and diagrams | [KaTeX](https://katex.org) (rendered at build time) and [Mermaid](https://mermaid.js.org) |
 | Social cards | [Satori](https://github.com/vercel/satori) and sharp, generated at build time |
 | Hosting | [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/) (static assets) |
-| CI | GitHub Actions: type and content check, then build, on every pull request |
+| CI | GitHub Actions: type and content check, then build, on pull requests into `master` and again after merging |
 
 ## Repository layout
 
@@ -54,7 +55,9 @@ Portfolio/
 │   ├── src/pages/             # Routes: home, /blog, /roadmaps, RSS, social cards
 │   ├── wrangler.jsonc         # Cloudflare Workers deployment config
 │   └── README.md              # Full developer guide
-└── .github/workflows/site.yml # CI: check and build
+├── .github/workflows/site.yml # CI: check and build
+├── .github/workflows/scheduled-rebuild.yml # Monthly rebuild via a Cloudflare Deploy Hook
+└── .github/CODEOWNERS         # Review owners for pull requests
 ```
 
 ## Quick start
@@ -78,9 +81,9 @@ npm run check && npm run build
 
 ## How changes ship
 
-1. Work happens on a `feature/*` branch, and each change is a pull request, which CI checks and builds.
-2. Features are collected on a `release/vX.Y.Z` branch, which is merged into `master`.
-3. Merging into `master` deploys the live site to Cloudflare.
+1. Work happens on a `feature/*` branch, and each change is a pull request.
+2. Features are collected on a `release/vX.Y.Z` branch, which is merged into `master`. CI checks and builds that pull request before merging, and again after.
+3. Merging into `master` deploys the live site to Cloudflare. A scheduled GitHub Actions job also rebuilds `master` on the 1st of every month (through a Cloudflare Deploy Hook) to refresh build-time data such as the Hugging Face cards.
 4. Each release is tagged (`vX.Y.Z`) and published on GitHub. The version lives in `site/package.json` and `site/src/data/site.json`, and the site footer shows it.
 
 Versions follow [semantic versioning](https://semver.org): new sections or features bump the minor version, fixes and small content changes bump the patch.
@@ -89,7 +92,8 @@ Versions follow [semantic versioning](https://semver.org): new sections or featu
 
 | Version | Highlights |
 | --- | --- |
-| **v1.4.0** | 14-part blog series *From Transformers to agentic AI*, with series navigation and diagrams in posts; clear background on roadmap and blog pages; new Docker logo |
+| **v1.5.0** | Hugging Face section with my latest 2 models and 2 datasets; X in Connect links; monthly scheduled rebuild via a Cloudflare Deploy Hook; CODEOWNERS |
+| v1.4.0 | 14-part blog series *From Transformers to agentic AI*, with series navigation and diagrams in posts; clear background on roadmap and blog pages; new Docker logo |
 | v1.3.0 | Starry-sky background with gold crosses and shooting stars; dark theme by default |
 | v1.2.1 | WSO2 renamed to Choreo Labs across the site |
 | v1.2.0 | Generated social preview cards for the blog and roadmaps |
@@ -103,5 +107,6 @@ Versions follow [semantic versioning](https://semver.org): new sections or featu
 - LinkedIn: [sajith-jeewantha](https://www.linkedin.com/in/sajith-jeewantha/)
 - GitHub: [sajith-jeewantha](https://github.com/sajith-jeewantha)
 - Hugging Face: [sajith-jeewantha](https://huggingface.co/sajith-jeewantha)
+- X: [@sajithjeewanth](https://x.com/sajithjeewanth)
 
 © Sajith Jeewantha
