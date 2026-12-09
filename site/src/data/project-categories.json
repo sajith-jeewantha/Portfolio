@@ -1,9 +1,15 @@
 [
-  { "id": "web", "label": "Web Applications", "icon": "globe" },
-  { "id": "mobile", "label": "Mobile Apps", "icon": "smartphone" },
-  { "id": "backend", "label": "Backend Systems", "icon": "server" },
-  { "id": "full-stack", "label": "Full Stack", "icon": "layers" },
-  { "id": "ai", "label": "Artificial Intelligence", "icon": "bot" },
-  { "id": "ml", "label": "Machine Learning", "icon": "brain" },
-  { "id": "api", "label": "API", "icon": "network" }
+  { "id": "ai", "label": "Artificial Intelligence", "icon": "bot", "order": 1 },
+  { "id": "agents", "label": "AI Agents & MCP", "icon": "plug-zap", "order": 2 },
+  { "id": "integration", "label": "Integration & Ballerina", "icon": "workflow", "order": 3 },
+  { "id": "ml", "label": "Machine Learning", "icon": "brain", "order": 4 },
+  { "id": "data", "label": "Data & Datasets", "icon": "database", "order": 5 },
+  { "id": "api", "label": "API", "icon": "network", "order": 6 },
+  { "id": "backend", "label": "Backend Systems", "icon": "server", "order": 7 },
+  { "id": "full-stack", "label": "Full Stack", "icon": "layers", "order": 8 },
+  { "id": "web", "label": "Web Applications", "icon": "globe", "order": 9 },
+  { "id": "mobile", "label": "Mobile Apps", "icon": "smartphone", "order": 10 },
+  { "id": "security", "label": "Identity & Security", "icon": "shield-check", "order": 11 },
+  { "id": "devops", "label": "DevOps & Infrastructure", "icon": "container", "order": 12 },
+  { "id": "iot", "label": "IoT", "icon": "cpu", "order": 13 }
 ]

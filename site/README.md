@@ -311,9 +311,17 @@ Run `npm run dev` while editing. If something is wrong, the terminal shows exact
 ```
 
 - `status`: `completed`, `in-progress` or `published`
-- `categories`: ids from `project-categories.json` (these become the filter buttons)
+- `categories`: ids from `project-categories.json` (these become the filter buttons on `/projects/`)
 - `links[].type`: `github`, `website`, `post`, `docker`, `video` or `other` (sets the icon)
 - `icon`: any [Lucide icon](https://lucide.dev/icons) name
+- `featured`: `true` puts the project on the **homepage** (sorted by `order`; six fit the 3-column grid nicely). Every visible project also appears on the projects page.
+
+**Where projects appear**
+
+- **Homepage → Projects:** only `featured` projects, then an "Explore all N projects" button.
+- **`/projects/`** (`src/pages/projects/index.astro`): every visible project, grouped by `year` (newest first), with a search box (name, description, features and tech), category filters with counts, and a "Featured only" toggle. The filters are kept in the URL (`?category=ai&q=react&featured=1`), so a filtered view can be shared. The page has its own social card (`/og/projects.png`) and JSON-LD (`ItemList` of `SoftwareSourceCode`). Both use the shared `src/components/ProjectCard.astro`.
+
+**Categories** (`src/data/project-categories.json`): `{ "id", "label", "icon", "order" }`. `order` sets the filter order (lower first); a category with no projects is hidden. A project that uses an unknown category id fails the build.
 
 ### Hugging Face models & datasets
 

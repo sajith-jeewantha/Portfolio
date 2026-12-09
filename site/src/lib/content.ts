@@ -80,7 +80,7 @@ export async function getCertifications() {
 }
 
 export async function getProjects() {
-  const categories = await getCollection('projectCategories');
+  const categories = (await getCollection('projectCategories')).sort(byOrder);
   const known = new Set(categories.map((c) => c.id));
   const projects = (await getCollection('projects', (p) => p.data.visible)).sort(byOrder);
   for (const p of projects)

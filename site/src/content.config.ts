@@ -75,6 +75,7 @@ const projectCategories = defineCollection({
   schema: z.object({
     label: z.string(),
     icon: z.string(), // lucide icon name
+    order: z.number().default(99), // filter chip order (lower first)
   }),
 });
 
