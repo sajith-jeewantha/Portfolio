@@ -48,7 +48,7 @@ A fast, fully static site built with **Astro 7** and **Tailwind CSS 4**. All con
 - **Connect links** with a name tooltip and the network's brand colour on hover, tuned for contrast in both themes
 - **Starry-sky background**: twinkling stars with faint constellation lines, small gold Latin crosses, a Star of Bethlehem and the occasional shooting star; they move away from the cursor (or a finger) and drift back. Shown on the homepage; roadmap and blog pages stay clear for reading
 - **Back-to-top button** on every page: appears after the first screen, with a thin gold ring showing how far you've scrolled (`src/components/BackToTop.astro`)
-- **Light / Dark / System** theme switch (dark by default), remembered per visitor, with no flash on load
+- **Light / Dark / System** theme switch (follows the device by default), remembered per visitor, with no flash on load
 - **Content as data**: JSON files validated by schemas — a typo fails the build, never the live site
 - **Optimised images**: logos and photos are resized and converted to WebP at build time (a 112 KB PNG becomes about 3 KB)
 - **Zero icon fonts and very little JavaScript**: icons are inline SVG rendered at build time; Mermaid loads only on pages with diagrams, when a diagram scrolls into view
@@ -311,9 +311,17 @@ Run `npm run dev` while editing. If something is wrong, the terminal shows exact
 ```
 
 - `status`: `completed`, `in-progress` or `published`
-- `categories`: ids from `project-categories.json` (these become the filter buttons)
+- `categories`: ids from `project-categories.json` (these become the filter buttons on `/projects/`)
 - `links[].type`: `github`, `website`, `post`, `docker`, `video` or `other` (sets the icon)
 - `icon`: any [Lucide icon](https://lucide.dev/icons) name
+- `featured`: `true` puts the project on the **homepage** (sorted by `order`; six fit the 3-column grid nicely). Every visible project also appears on the projects page.
+
+**Where projects appear**
+
+- **Homepage → Projects:** only `featured` projects, then an "Explore all N projects" button.
+- **`/projects/`** (`src/pages/projects/index.astro`): every visible project, grouped by `year` (newest first), with a search box (name, description, features and tech), category filters with counts, and a "Featured only" toggle. The filters are kept in the URL (`?category=ai&q=react&featured=1`), so a filtered view can be shared. The page has its own social card (`/og/projects.png`) and JSON-LD (`ItemList` of `SoftwareSourceCode`). Both use the shared `src/components/ProjectCard.astro`.
+
+**Categories** (`src/data/project-categories.json`): `{ "id", "label", "icon", "order" }`. `order` sets the filter order (lower first); a category with no projects is hidden. A project that uses an unknown category id fails the build.
 
 ### Hugging Face models & datasets
 
@@ -510,12 +518,12 @@ The switch in the header has three states:
 | Option | Behaviour                                                      |
 | ------ | -------------------------------------------------------------- |
 | ☀ Light  | Always light                                                 |
-| ☾ Dark   | Always dark (default for new visitors)                       |
-| 🖥 System | Follows the OS setting and updates live when it changes      |
+| ☾ Dark   | Always dark                                                  |
+| 🖥 System | Follows the OS setting and updates live when it changes (default for new visitors) |
 
 The choice is saved in `localStorage`. A small inline script in `BaseLayout.astro` applies the theme before the page paints, so there is no flash.
 
-New visitors get **dark**, which the starry sky is designed for; a saved choice always wins. A page can choose a different starting theme with `<BaseLayout defaultTheme="light">` (or `"system"`). The browser's address-bar colour (`theme-color`) follows the active theme. Roadmap pages use a softer slate canvas for long reading (`<BaseLayout section="roadmaps">`).
+New visitors get **System**: the site follows their device's light or dark setting, and switches live if the device changes (for example at sunset). A saved choice always wins. A page can choose a different starting theme with `<BaseLayout defaultTheme="dark">` (or `"light"`). The browser's address-bar colour (`theme-color`) follows the active theme. Roadmap pages use a softer slate canvas for long reading (`<BaseLayout section="roadmaps">`).
 
 ## SEO
 

@@ -410,3 +410,40 @@ export async function roadmapsIndexCard(tracks: { id: string; short: string; ico
     }),
   );
 }
+
+export async function projectsIndexCard(featured: { title: string; icon: string; tech: string[] }[], count: number) {
+  const p = night;
+  return renderPng(
+    await frame({
+      palette: p,
+      glow: [p.lapis, p.gold],
+      accent: p.gold,
+      eyebrow: 'Projects',
+      meta: `${count} projects`,
+      path: '/projects',
+      body: div(
+        { gap: 48, alignItems: 'center' },
+        div(
+          { flexDirection: 'column', gap: 18, width: 500 },
+          div({ fontFamily: 'Cormorant', fontWeight: 700, fontSize: 88, lineHeight: 1, color: p.ink }, "Things I've built"),
+          div({ fontSize: 26, lineHeight: 1.4 }, 'AI and MCP, Ballerina integration, backend systems, full-stack and mobile apps.'),
+        ),
+        div(
+          { flexDirection: 'column', gap: 14, flexGrow: 1, flexShrink: 1 },
+          div({ fontFamily: 'Mono', fontSize: 18, letterSpacing: 2, color: p.muted, textTransform: 'uppercase' }, 'Featured'),
+          ...featured.slice(0, 3).map((x) =>
+            div(
+              { alignItems: 'center', gap: 16, borderLeft: `3px solid ${p.gold}`, padding: '8px 0 8px 18px', backgroundColor: alpha(p.lapis, 0.06) },
+              img(iconUri(x.icon, p.gold), 30),
+              div(
+                { flexDirection: 'column', gap: 4, flexShrink: 1 },
+                div({ fontFamily: 'Cormorant', fontWeight: 600, fontSize: 30, lineHeight: 1.1, color: p.ink }, clip(x.title, 40)),
+                div({ fontFamily: 'Mono', fontSize: 16, color: p.muted }, clip(x.tech.slice(0, 3).join(' · '), 44)),
+              ),
+            ),
+          ),
+        ),
+      ),
+    }),
+  );
+}
