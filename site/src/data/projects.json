@@ -3,7 +3,7 @@
     "id": "ballerina-sft-dataset-pipeline",
     "title": "Ballerina SFT Dataset Pipeline",
     "year": 2026,
-    "status": "completed",
+    "status": "in-progress",
     "icon": "database-zap",
     "categories": ["ai", "ml", "data", "integration"],
     "description": "Builds a grounded question-and-answer dataset for fine-tuning a small language model on the Ballerina language, using only official Ballerina sources. Every answer comes from the same source chunk as its question and cites its URL.",

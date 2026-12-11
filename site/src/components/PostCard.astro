@@ -3,6 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import { formatDate, readingTime } from '../lib/content';
+import { COVER_HEIGHT, COVER_WIDTH, coverSrc, coverSrcset } from '../lib/covers';
 
 interface Props {
   post: CollectionEntry<'blog'>;
@@ -14,8 +15,21 @@ const { title, description, pubDate, tags, cover, coverAlt, draft } = post.data;
 
 <article class="pane pane-hover group relative flex h-full flex-col overflow-hidden">
   {
-    cover && (
+    cover ? (
       <Image src={cover} alt={coverAlt ?? ''} width={720} class="aspect-[16/9] w-full border-b border-line object-cover" />
+    ) : (
+      // Generated cover: decorative (the title is right below), so empty alt
+      <img
+        src={coverSrc(post.id)}
+        srcset={coverSrcset(post.id)}
+        sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
+        width={COVER_WIDTH}
+        height={COVER_HEIGHT}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        class="aspect-[16/9] w-full border-b border-line bg-[#070816] object-cover"
+      />
     )
   }
   <div class="flex flex-1 flex-col p-6">

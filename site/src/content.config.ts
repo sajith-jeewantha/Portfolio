@@ -135,6 +135,9 @@ const blog = defineCollection({
       tags: z.array(z.string()).default([]),
       cover: image().optional(),
       coverAlt: z.string().optional(),
+      // Generated cover (when there is no `cover`): override the topic text or Lucide icon.
+      coverLabel: z.string().optional(),
+      coverIcon: z.string().optional(),
       draft: z.boolean().default(false),
       // Optional series: posts sharing a `series` id (registered in src/lib/content.ts)
       // get a series box. `seriesOrder` 0 is the series index; 1, 2, 3… are the parts.

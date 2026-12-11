@@ -4,7 +4,7 @@
 
 Source code for **[sajithjeewantha.com](https://sajithjeewantha.com)**: my personal portfolio, blog and career roadmaps. It's a fast, fully static site built with **Astro** and **Tailwind CSS**. All content lives in this repository as JSON and Markdown, with no database and no server.
 
-**Current version: v1.5.0** · [Releases](https://github.com/sajith-jeewantha/Portfolio/releases)
+**Current version: v1.5.1** · [Releases](https://github.com/sajith-jeewantha/Portfolio/releases)
 
 ---
 
@@ -30,6 +30,7 @@ This site is where I show my work, write about what I learn, and keep my study p
 - **Rich posts:** syntax-highlighted code, math (KaTeX), Mermaid diagrams, a highlighted "On this page" list and series navigation
 - **Fast and accessible:** static HTML on a CDN, very little JavaScript, optimised images, keyboard-friendly, and respects reduced motion
 - **SEO built in:** sitemap with last-modified dates, RSS, JSON-LD structured data and generated social preview cards for every post and roadmap
+- **Blog covers:** every post gets generated cover artwork in the site's night-sky style, with its topic, series part and an icon
 
 ## Tech stack
 
@@ -39,7 +40,7 @@ This site is where I show my work, write about what I learn, and keep my study p
 | Styling | [Tailwind CSS 4](https://tailwindcss.com) |
 | Content | Astro content collections: JSON for portfolio data, Markdown for posts and roadmaps, validated with Zod |
 | Math and diagrams | [KaTeX](https://katex.org) (rendered at build time) and [Mermaid](https://mermaid.js.org) |
-| Social cards | [Satori](https://github.com/vercel/satori) and sharp, generated at build time |
+| Social cards and blog covers | [Satori](https://github.com/vercel/satori) and sharp, generated at build time |
 | Hosting | [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/) (static assets) |
 | CI | GitHub Actions: type and content check, then build, on pull requests into `master` and again after merging |
 
@@ -92,7 +93,8 @@ Versions follow [semantic versioning](https://semver.org): new sections or featu
 
 | Version | Highlights |
 | --- | --- |
-| **v1.5.0** | Hugging Face section with my latest 2 models and 2 datasets; X in Connect links; monthly scheduled rebuild via a Cloudflare Deploy Hook; CODEOWNERS |
+| **v1.5.1** | Generated cover art for every blog post (topic, series part and a stained-glass icon), on blog cards and above each article |
+| v1.5.0 | Hugging Face section with my latest 2 models and 2 datasets; X in Connect links; monthly scheduled rebuild via a Cloudflare Deploy Hook; CODEOWNERS |
 | v1.4.0 | 14-part blog series *From Transformers to agentic AI*, with series navigation and diagrams in posts; clear background on roadmap and blog pages; new Docker logo |
 | v1.3.0 | Starry-sky background with gold crosses and shooting stars; dark theme by default |
 | v1.2.1 | WSO2 renamed to Choreo Labs across the site |

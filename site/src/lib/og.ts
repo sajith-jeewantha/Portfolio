@@ -16,6 +16,7 @@ import lucide from '@iconify-json/lucide/icons.json';
 import type { IconifyJSON } from '@iconify/types';
 import { avatarFile } from './avatar';
 import { profile, site } from './content';
+import { COVER_HEIGHT, COVER_WIDTH } from './covers';
 
 export const OG_WIDTH = 1200;
 export const OG_HEIGHT = 630;
@@ -446,4 +447,141 @@ export async function projectsIndexCard(featured: { title: string; icon: string;
       ),
     }),
   );
+}
+
+/* ------------------------------------------------------------------ */
+/* Blog covers — artwork shown on the site (not social cards)          */
+/* ------------------------------------------------------------------ */
+// Covers repeat none of the page text (title, description, date, author):
+// just the topic, its series part, and a stained-glass medallion with an icon.
+
+/** First matching tag picks the icon and accent, so more specific tags come first. */
+const coverTopics: { tag: string; icon: string; accent: string }[] = [
+  { tag: 'mcp', icon: 'plug-zap', accent: '#4fd1c5' },
+  { tag: 'a2a', icon: 'messages-square', accent: '#6cb6ff' },
+  { tag: 'agent-skills', icon: 'package-open', accent: '#f4a65b' },
+  { tag: 'function-calling', icon: 'wrench', accent: '#ff9b8a' },
+  { tag: 'graphrag', icon: 'network', accent: '#7bd88f' },
+  { tag: 'rag', icon: 'library-big', accent: '#93b6dc' },
+  { tag: 'lora', icon: 'layers', accent: '#c9d96b' },
+  { tag: 'fine-tuning', icon: 'sliders-horizontal', accent: '#ff8593' },
+  { tag: 'distillation', icon: 'flask-conical', accent: '#f08cd0' },
+  { tag: 'in-context-learning', icon: 'message-square-text', accent: '#e6b85c' },
+  { tag: 'bert', icon: 'book-open-text', accent: '#a9acff' },
+  { tag: 'transformer', icon: 'brain-circuit', accent: '#c4a2ff' },
+  { tag: 'qwen', icon: 'boxes', accent: '#9197ff' },
+  { tag: 'agentic-ai', icon: 'bot', accent: '#b79bff' },
+  { tag: 'series', icon: 'route', accent: '#e8bb52' },
+  { tag: 'astro', icon: 'rocket', accent: '#ff9b8a' },
+  { tag: 'agents', icon: 'bot', accent: '#b79bff' },
+];
+
+/** Short topic for the cover: the title up to " explained", ":" or " — ". */
+export const coverTopic = (title: string) => title.split(/ explained\b|:| — /)[0].trim();
+
+/** Small deterministic random numbers, so a post's stars never move between builds. */
+function seeded(seed: string) {
+  let h = 2166136261;
+  for (const c of seed) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  return () => {
+    h = Math.imul(h ^ (h >>> 15), 2246822507);
+    h = Math.imul(h ^ (h >>> 13), 3266489909);
+    return ((h ^= h >>> 16) >>> 0) / 4294967296;
+  };
+}
+
+export interface CoverPost {
+  slug: string;
+  title: string;
+  tags: string[];
+  /** Overrides from front matter. */
+  label?: string;
+  icon?: string;
+  /** e.g. "LLM concepts · Part 7 of 14" */
+  eyebrow: string;
+}
+
+export async function renderBlogCover(post: CoverPost, width: number) {
+  const p = night;
+  const topic = coverTopics.find((t) => post.tags.includes(t.tag));
+  const accent = topic?.accent ?? p.gold;
+  const icon = post.icon ?? topic?.icon ?? 'sparkles';
+  const label = post.label ?? coverTopic(post.title);
+  // fit the longest word in the 560px text column (Cormorant letters average ~0.6em wide),
+  // and step down for long labels so they stay at two or three lines
+  const longest = Math.max(...label.split(/\s+/).map((w) => w.length));
+  const cap = label.length <= 8 ? 150 : label.length <= 14 ? 122 : label.length <= 22 ? 100 : 82;
+  const size = Math.min(cap, Math.floor(560 / (longest * 0.6)));
+  const rand = seeded(post.slug);
+
+  // faint stars, a few brighter ones, and two gold crosses — the site's night sky
+  const stars = Array.from({ length: 46 }, () => {
+    const s = rand() < 0.15 ? 4 : 2;
+    return div({
+      position: 'absolute',
+      left: Math.round(rand() * COVER_WIDTH),
+      top: Math.round(rand() * COVER_HEIGHT),
+      width: s,
+      height: s,
+      borderRadius: 999,
+      backgroundColor: alpha('#ffffff', s === 4 ? 0.7 : 0.25 + rand() * 0.3),
+    });
+  });
+  const cross = (x: number, y: number, s: number) =>
+    div(
+      { position: 'absolute', left: x, top: y, width: s, height: s },
+      div({ position: 'absolute', left: s / 2 - 1, top: 0, width: 2, height: s, backgroundColor: alpha(p.gold, 0.75) }),
+      div({ position: 'absolute', left: 0, top: s * 0.32, width: s, height: 2, backgroundColor: alpha(p.gold, 0.75) }),
+    );
+
+  // stained-glass medallion: concentric rings around the topic icon
+  const ring = (d: number, style: Style) =>
+    div({ position: 'absolute', left: -d / 2, top: -d / 2, width: d, height: d, borderRadius: 999, ...style });
+  const medallion = div(
+    { position: 'absolute', left: 880, top: COVER_HEIGHT / 2, width: 0, height: 0 },
+    ring(520, { backgroundImage: `radial-gradient(circle, ${alpha(accent, 0.2)} 0%, transparent 70%)` }),
+    ring(430, { border: `1px solid ${alpha(accent, 0.22)}` }),
+    ring(350, { border: `2px solid ${alpha(accent, 0.5)}`, backgroundColor: alpha(accent, 0.05) }),
+    ring(326, { border: `1px dashed ${alpha(p.gold, 0.35)}` }),
+    ring(250, { border: `1px solid ${alpha(accent, 0.4)}`, backgroundColor: alpha(accent, 0.12) }),
+    div({ position: 'absolute', left: -75, top: -75, width: 150, height: 150 }, img(iconUri(icon, accent), 150)),
+  );
+
+  const node = div(
+    {
+      width: COVER_WIDTH,
+      height: COVER_HEIGHT,
+      backgroundColor: p.bg,
+      backgroundImage: `radial-gradient(circle at 75% 50%, ${alpha(accent, 0.16)} 0%, transparent 55%), radial-gradient(circle at 0% 100%, ${alpha(p.amethyst, 0.16)} 0%, transparent 45%)`,
+      fontFamily: 'Inter',
+      position: 'relative',
+    },
+    ...stars,
+    cross(1090, 70, 26),
+    cross(640, 560, 18),
+    medallion,
+    div(
+      {
+        position: 'absolute',
+        left: 90,
+        top: 0,
+        width: 560,
+        height: COVER_HEIGHT,
+        flexDirection: 'column',
+        justifyContent: 'center',
+        gap: 26,
+      },
+      div({ fontFamily: 'Mono', fontSize: 26, lineHeight: 1.4, letterSpacing: 3, color: accent, textTransform: 'uppercase' }, post.eyebrow),
+      div({ fontFamily: 'Cormorant', fontWeight: 700, fontSize: size, lineHeight: 0.98, color: p.ink, letterSpacing: -1 }, label),
+      div({ width: 120, height: 3, backgroundColor: p.gold, borderRadius: 2, marginTop: 6 }),
+    ),
+  );
+
+  const svg = await satori(node as unknown as Parameters<typeof satori>[0], { width: COVER_WIDTH, height: COVER_HEIGHT, fonts });
+  // rasterise the vector at the target width so text and rings stay crisp
+  const webp = await sharp(Buffer.from(svg), { density: (72 * width) / COVER_WIDTH })
+    .resize(width)
+    .webp({ quality: 82 })
+    .toBuffer();
+  return new Response(new Uint8Array(webp), { headers: { 'Content-Type': 'image/webp' } });
 }
