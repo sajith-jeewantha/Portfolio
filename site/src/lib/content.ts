@@ -116,6 +116,25 @@ export const blogSeries: Record<string, { title: string; index: string }> = {
   },
 };
 
+/**
+ * Topics for the blog page filter. A post belongs to every topic that shares a tag
+ * with it, so one post can sit in two topics. Add tags here when you add new ones.
+ */
+export const blogTopics: { id: string; label: string; icon: string; tags: string[] }[] = [
+  { id: 'ai', label: 'AI & ML', icon: 'brain-circuit', tags: ['ai', 'llm', 'agents', 'deep-learning', 'neural-networks', 'neuroscience'] },
+  {
+    id: 'money',
+    label: 'Money & markets',
+    icon: 'chart-candlestick',
+    tags: ['money', 'personal-finance', 'stock-market', 'investing', 'wealth', 'economy', 'trade', 'billionaires'],
+  },
+  { id: 'business', label: 'Business & careers', icon: 'briefcase-business', tags: ['business', 'leadership', 'career', 'entrepreneurship', 'startups'] },
+  { id: 'life', label: 'Family & relationships', icon: 'heart-handshake', tags: ['family', 'relationships', 'marriage', 'parenting'] },
+  { id: 'engineering', label: 'Software engineering', icon: 'code-xml', tags: ['astro', 'architecture', 'devops', 'software-engineering'] },
+];
+
+export const postTopics = (tags: string[]) => blogTopics.filter((t) => t.tags.some((tag) => tags.includes(tag))).map((t) => t.id);
+
 export async function getPosts() {
   return (await getCollection('blog', (p) => import.meta.env.DEV || !p.data.draft)).sort(
     (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),

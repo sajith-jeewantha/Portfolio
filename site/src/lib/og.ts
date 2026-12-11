@@ -281,7 +281,7 @@ export async function blogIndexCard(latest: { title: string; date: string }[], c
         div(
           { flexDirection: 'column', gap: 18, width: 560 },
           div({ fontFamily: 'Cormorant', fontWeight: 700, fontSize: 92, lineHeight: 1, color: p.ink }, 'Notes & articles'),
-          div({ fontSize: 27, lineHeight: 1.4 }, 'Software engineering, cloud, AI and machine learning — what I build and what I learn.'),
+          div({ fontSize: 27, lineHeight: 1.4 }, 'Software engineering and AI, plus money, markets, business and life — what I build and what I learn.'),
         ),
         div(
           { flexDirection: 'column', gap: 14, flexGrow: 1, flexShrink: 1 },
@@ -457,6 +457,21 @@ export async function projectsIndexCard(featured: { title: string; icon: string;
 
 /** First matching tag picks the icon and accent, so more specific tags come first. */
 const coverTopics: { tag: string; icon: string; accent: string }[] = [
+  // money, business and life posts (a post's main tag must come before its other tags here)
+  { tag: 'money', icon: 'banknote', accent: '#7bd88f' },
+  { tag: 'business', icon: 'building-2', accent: '#f4a65b' },
+  { tag: 'stock-market', icon: 'chart-candlestick', accent: '#6cb6ff' },
+  { tag: 'trade', icon: 'ship', accent: '#93b6dc' },
+  { tag: 'economy', icon: 'globe', accent: '#4fd1c5' },
+  { tag: 'leadership', icon: 'briefcase-business', accent: '#a9acff' },
+  { tag: 'career', icon: 'code-xml', accent: '#9197ff' },
+  { tag: 'billionaires', icon: 'crown', accent: '#e6b85c' },
+  { tag: 'wealth', icon: 'gem', accent: '#c4a2ff' },
+  { tag: 'personal-finance', icon: 'wallet', accent: '#4fd1c5' },
+  { tag: 'family', icon: 'house-heart', accent: '#ff9b8a' },
+  { tag: 'relationships', icon: 'heart-handshake', accent: '#ff8593' },
+  { tag: 'neuroscience', icon: 'brain', accent: '#f08cd0' },
+  // AI and engineering posts
   { tag: 'mcp', icon: 'plug-zap', accent: '#4fd1c5' },
   { tag: 'a2a', icon: 'messages-square', accent: '#6cb6ff' },
   { tag: 'agent-skills', icon: 'package-open', accent: '#f4a65b' },

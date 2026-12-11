@@ -21,7 +21,7 @@ This site is where I show my work, write about what I learn, and keep my study p
 | **[Home](https://sajithjeewantha.com/)** | About, experience, featured projects, my latest Hugging Face models and datasets, technology stack, education and certifications, latest posts and contact links |
 | **[Projects](https://sajithjeewantha.com/projects/)** | All my projects (AI and MCP, Ballerina integration, backend, full-stack, mobile and IoT), grouped by year, with search and category filters. The homepage shows the featured ones. |
 | **[Roadmaps](https://sajithjeewantha.com/roadmaps/)** | 12 career tracks for 2027, from math foundations and cloud IAM to training LLMs, AI engineering and harness engineering. Each has four stages, checklists saved in your browser, time estimates based on your weekly hours, diagrams and verified references. |
-| **[Blog](https://sajithjeewantha.com/blog/)** | Notes and articles, including a 14-part series, *[From Transformers to agentic AI](https://sajithjeewantha.com/blog/llm-concepts-transformers-to-agentic-ai/)* (Transformers, BERT, LoRA, RAG, GraphRAG, MCP, A2A, Agent Skills, Qwen 4 and more). Also available as an [RSS feed](https://sajithjeewantha.com/rss.xml). |
+| **[Blog](https://sajithjeewantha.com/blog/)** | Researched articles on money, markets, business, leadership and family life, plus notes on software and AI, including a 14-part series, *[From Transformers to agentic AI](https://sajithjeewantha.com/blog/llm-concepts-transformers-to-agentic-ai/)* (Transformers, BERT, LoRA, RAG, GraphRAG, MCP, A2A, Agent Skills, Qwen 4 and more). Also available as an [RSS feed](https://sajithjeewantha.com/rss.xml). |
 
 **Highlights**
 

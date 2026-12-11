@@ -1,0 +1,27 @@
+---
+/**
+ * Click-to-play for video cards in posts (built by src/lib/rehype-video-cards.mjs).
+ * Nothing from YouTube loads until the reader presses play; then the thumbnail is
+ * swapped for YouTube's privacy-enhanced (no-cookie) player. Ctrl/Cmd-click, or no
+ * JavaScript, still opens the video on YouTube.
+ */
+---
+
+<script>
+  document.querySelectorAll<HTMLElement>('.video-card[data-video]').forEach((card) => {
+    const thumb = card.querySelector<HTMLAnchorElement>('.video-thumb');
+    thumb?.addEventListener('click', (e) => {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      const frame = document.createElement('iframe');
+      frame.className = 'video-frame';
+      frame.src = `https://www.youtube-nocookie.com/embed/${card.dataset.video}?autoplay=1&rel=0`;
+      frame.title = card.dataset.title ?? 'YouTube video';
+      frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      frame.allowFullscreen = true;
+      thumb.replaceWith(frame);
+      frame.focus();
+    });
+  });
+</script>
