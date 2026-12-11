@@ -1,4 +1,4 @@
-# Sajith Jeewantha — Portfolio v1.5.0
+# Sajith Jeewantha — Portfolio v1.5.1
 
 Personal portfolio, blog and career roadmaps of **Sajith Jeewantha**, Software Engineer — live at [sajithjeewantha.com](https://sajithjeewantha.com).
 
@@ -362,6 +362,8 @@ updatedDate: 2026-11-12 # optional
 tags: ['java', 'spring-boot']
 cover: ./images/my-first-post-cover.png # optional, relative to this file
 coverAlt: 'Architecture diagram' # optional
+coverLabel: 'Spring Boot' # optional: topic text on the generated cover
+coverIcon: 'leaf' # optional: Lucide icon on the generated cover
 draft: true # visible in `npm run dev`, hidden in production
 ---
 
@@ -373,9 +375,14 @@ Normal **Markdown**: lists, tables, links, images and code blocks.
 - `## headings` automatically build the "On this page" table of contents.
 - Images: put them next to the post (e.g. `src/content/blog/images/`) and reference them with a relative path. They are optimised at build time.
 - Set `draft: false` to publish.
+- **Covers:** every post gets a generated cover, shown on its card and above the article (see [Blog covers](#blog-covers)). Set `cover` to use your own image instead.
 - Math works in posts too: `$inline$` and `$$display$$` are rendered by KaTeX at build time.
 - **Series:** add `series: 'llm-concepts'` and `seriesOrder: N` to group posts. `seriesOrder: 0` is the series overview; parts are numbered from 1. Each post then shows a collapsible list of all parts and previous/next links, and its JSON-LD gets `isPartOf`. Register a new series (title + overview slug) in `blogSeries` in `src/lib/content.ts`; an unregistered id fails the build. To list series posts in reading order under the overview, give them the same day with descending times (e.g. `pubDate: 2026-12-07T11:58:00Z`, `…11:56:00Z`).
 - Diagrams work too: a code fence tagged `mermaid` becomes a themed diagram (see `MermaidDiagrams.astro`). Keep diagrams narrow enough for the reading column: prefer `flowchart TB`, and link whole subgraphs rather than nodes inside them, because Mermaid ignores a subgraph's `direction` when its nodes link outside it.
+- **Videos:** a line starting with `▶` that links to YouTube becomes a video card with the thumbnail and a play button, and the line itself becomes the caption. Use the exact title and channel: `▶ **Watch:** [Video title](https://www.youtube.com/watch?v=ID) — Channel (year).` Nothing from YouTube's player loads until the reader presses play, and then it uses the privacy-enhanced youtube-nocookie.com player (`src/lib/rehype-video-cards.mjs`, `VideoEmbeds.astro`).
+- **Images from the web:** credit them on the line directly under the image, e.g. `*Caption. Image: [Author](file page), [CC BY-SA 4.0](licence), via Wikimedia Commons.*`
+- **Topics:** the blog page filters posts by topic (AI & ML, Money & markets, Business & careers, Family & relationships, Software engineering). A post joins every topic that shares a tag with it. When you use a new kind of tag, add it to `blogTopics` in `src/lib/content.ts`, or the post only shows under "All". Filters are kept in the URL, e.g. `/blog/?topic=money`.
+- **Search:** the search box on the blog page finds posts by title, description and tags (each word typed must start a word in the post, so "rag" finds RAG but not "leverage"). It works together with the topic filter, is kept in the URL (`/blog/?q=stock&topic=money`), and <kbd>/</kbd> jumps to it. It does not search the full text of posts.
 
 ### Roadmaps
 
@@ -556,6 +563,18 @@ Blog and roadmap pages get a branded 1200×630 PNG card, generated at build time
 
 Cards update automatically from the content — nothing to edit by hand. [satori](https://github.com/vercel/satori) lays them out with the site's fonts embedded (Cormorant Garamond, Inter, JetBrains Mono from Fontsource), and `sharp` rasterises them, so they look identical on any machine. A blog post with a `cover` image uses the cover instead. To check a card, run `npm run dev` and open e.g. `http://localhost:4321/og/roadmaps/deep-learning.png`; after deploying, paste the page URL into [opengraph.xyz](https://www.opengraph.xyz) or LinkedIn's [Post Inspector](https://www.linkedin.com/post-inspector/) (it also refreshes LinkedIn's cache).
 
+### Blog covers
+
+Posts without a `cover` image get generated cover artwork, shown on blog cards (blog page and homepage) and above each article. It is drawn by `renderBlogCover` in `src/lib/og.ts` in the night-sky style and served as WebP at two widths, `/covers/blog/800/<post>.webp` and `/covers/blog/1600/<post>.webp`, so phones download the small one.
+
+A cover repeats none of the page text. It shows:
+
+- **Topic:** the title up to " explained", ":" or " — " (e.g. *GraphRAG explained: …* → "GraphRAG"). Override with `coverLabel`.
+- **Series and part:** e.g. "LLM concepts · Part 8 of 14", or "Blog" for posts outside a series.
+- **Medallion icon and accent colour:** picked from the post's tags by `coverTopics` in `og.ts`, where more specific tags come first. Add a row there for a new topic, or set `coverIcon` (a [Lucide](https://lucide.dev/icons/) name) on one post.
+
+Covers are decorative (`alt=""`), because the title is right next to them. Social cards are separate and still show the full title. To check a cover, run `npm run dev` and open e.g. `http://localhost:4321/covers/blog/1600/graphrag.webp`.
+
 ### After going live
 
 1. **Google Search Console** (<https://search.google.com/search-console>) → *Add property* → **Domain** → `sajithjeewantha.com`. Because DNS is on Cloudflare, Google can add the verification TXT record for you automatically. Alternatively use the *URL prefix* method: paste the token into `"googleSiteVerification"` in `src/data/site.json` and redeploy.
@@ -682,4 +701,4 @@ Once v1 is live, the old Cloud Run service, Artifact Registry repository, Terraf
 
 ---
 
-© Sajith Jeewantha · v1.5.0
+© Sajith Jeewantha · v1.5.1

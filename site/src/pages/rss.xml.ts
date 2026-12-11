@@ -6,7 +6,7 @@ export async function GET(context: APIContext) {
   const posts = (await getPosts()).filter((p) => !p.data.draft);
   return rss({
     title: `${profile.name} — Blog`,
-    description: 'Notes on software engineering, cloud, AI and machine learning.',
+    description: 'Articles on software engineering, AI and machine learning, plus money, markets, business and family life.',
     site: context.site!,
     items: posts.map((post) => ({
       title: post.data.title,

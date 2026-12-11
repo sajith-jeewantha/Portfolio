@@ -2,18 +2,20 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../../components/PostCard.astro';
 import Icon from '../../components/Icon.astro';
-import { getPosts } from '../../lib/content';
+import { blogTopics, getPosts, postTopics } from '../../lib/content';
 
 const posts = await getPosts();
-const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
+const topics = blogTopics
+  .map((t) => ({ ...t, count: posts.filter((p) => postTopics(p.data.tags).includes(t.id)).length }))
+  .filter((t) => t.count > 0);
 ---
 
 <BaseLayout
   sky="none"
   title="Blog"
-  description="Notes and articles by Sajith Jeewantha on software engineering, cloud, AI and machine learning."
+  description="Articles by Sajith Jeewantha on software engineering, AI and machine learning, plus money, markets, business and family life — researched and sourced."
   ogImage="/og/blog.png"
-  ogImageAlt="Blog by Sajith Jeewantha — notes and articles on software engineering, cloud, AI and machine learning"
+  ogImageAlt="Blog by Sajith Jeewantha — articles on software engineering, AI, money, markets, business and life"
 >
   <section class="container-x pt-16 pb-10">
     <p class="eyebrow">Blog</p>
@@ -21,13 +23,53 @@ const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
       Notes &amp; <em class="glass-text">writing.</em>
     </h1>
     <p class="mt-4 max-w-2xl text-lg text-muted">
-      Thoughts on software engineering, cloud and AI — written as I learn and build.
+      Software engineering and AI, plus money, markets, business and life — researched, sourced and written as I learn.
     </p>
-    <div class="mt-6 flex flex-wrap items-center gap-2">
-      <a href="/rss.xml" class="chip hover:border-gold"><Icon name="rss" class="text-gold" /> RSS</a>
-      {tags.map((t) => <span class="chip font-mono text-gold">#{t}</span>)}
-    </div>
+    <a href="/rss.xml" class="chip mt-6 hover:border-gold"><Icon name="rss" class="text-gold" /> RSS feed</a>
   </section>
+
+  {
+    posts.length > 0 && (
+      <section class="container-x pb-8" aria-label="Search and filter posts" data-topic-bar hidden>
+        <label class="relative mb-4 block max-w-xl">
+          <span class="sr-only">Search posts</span>
+          <Icon name="search" class="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-muted" />
+          <input
+            type="search"
+            placeholder="Search posts, e.g. RAG, stocks, love…"
+            autocomplete="off"
+            enterkeyhint="search"
+            data-post-search
+            class="w-full rounded-xl border border-line bg-elev py-3 pr-12 pl-11 text-base text-ink placeholder:text-muted focus:border-gold focus:outline-none sm:text-sm"
+          />
+          <kbd
+            class="pointer-events-none absolute top-1/2 right-3 hidden -translate-y-1/2 rounded-md border border-line px-1.5 font-mono text-xs text-muted sm:block"
+            aria-hidden="true"
+            data-search-hint>/</kbd
+          >
+        </label>
+        {/* Topics: one row that scrolls sideways on phones; wraps on wider screens */}
+        <div
+          role="group"
+          aria-label="Topics"
+          class="-mx-4 flex snap-x scroll-px-4 gap-2 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden"
+        >
+          <button type="button" class="topic-chip" data-topic="" aria-pressed="true">
+            All <span class="topic-count">{posts.length}</span>
+          </button>
+          {topics.map((t) => (
+            <button type="button" class="topic-chip" data-topic={t.id} data-label={t.label} aria-pressed="false">
+              <Icon name={t.icon} class="text-gold" />
+              {t.label} <span class="topic-count">{t.count}</span>
+            </button>
+          ))}
+        </div>
+        <p class="mt-3 font-mono text-xs text-muted" aria-live="polite" data-topic-status>
+          Showing all {posts.length} posts
+        </p>
+      </section>
+    )
+  }
 
   <section class="container-x" aria-label="Posts">
     {
@@ -36,12 +78,164 @@ const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
       ) : (
         <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {posts.map((post) => (
-            <li>
+            <li
+              data-topics={postTopics(post.data.tags).join(' ')}
+              data-search={[post.data.title, post.data.description, ...post.data.tags].join(' ').toLowerCase()}
+            >
               <PostCard post={post} headingLevel="h2" />
             </li>
           ))}
         </ul>
       )
     }
+    <div class="pane mx-auto max-w-xl p-8 text-center" data-search-empty hidden>
+      <p class="font-display text-2xl text-ink">No posts match your search.</p>
+      <p class="mt-2 text-sm text-muted">Try another word, or search all topics.</p>
+      <button type="button" class="btn-ghost mt-5" data-search-reset>Clear search and filters</button>
+    </div>
   </section>
 </BaseLayout>
+
+<style>
+  .topic-chip {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.5rem;
+    scroll-snap-align: start;
+    white-space: nowrap;
+    cursor: pointer;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--bg-elev) 60%, transparent);
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text);
+    transition:
+      border-color 0.2s ease,
+      background 0.2s ease,
+      color 0.2s ease;
+  }
+  .topic-chip:hover {
+    border-color: var(--gold);
+  }
+  .topic-chip:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+  .topic-chip[aria-pressed='true'] {
+    background: var(--lapis);
+    border-color: var(--lapis);
+    color: var(--on-lapis);
+  }
+  .topic-chip[aria-pressed='true'] :global(svg) {
+    color: inherit;
+  }
+  .topic-count {
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--ink) 10%, transparent);
+    padding: 0 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
+  .topic-chip[aria-pressed='true'] .topic-count {
+    background: rgb(255 255 255 / 0.2);
+  }
+</style>
+
+<script>
+  // Search + topic filter. Both are kept in the URL (?q=…&topic=…) so a filtered view can be shared.
+  // Search: every word typed must start a word in the post's title, description or tags
+  // (so "rag" finds RAG but not "leverage", and "fine-tun" finds fine-tuning).
+  const bar = document.querySelector<HTMLElement>('[data-topic-bar]');
+  if (bar) {
+    bar.hidden = false;
+    const search = bar.querySelector<HTMLInputElement>('[data-post-search]')!;
+    const hint = bar.querySelector<HTMLElement>('[data-search-hint]');
+    const chips = [...bar.querySelectorAll<HTMLButtonElement>('[data-topic]')];
+    const items = [...document.querySelectorAll<HTMLElement>('li[data-topics]')];
+    const status = bar.querySelector<HTMLElement>('[data-topic-status]')!;
+    const empty = document.querySelector<HTMLElement>('[data-search-empty]')!;
+    const valid = new Set(chips.map((c) => c.dataset.topic));
+    // Lowercase, drop accents ("cafe" finds "café"), and split on anything that isn't a letter or digit
+    const words = (text: string) =>
+      text
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .split(/[^\p{L}\p{N}]+/u)
+        .filter(Boolean);
+    const index = new Map(items.map((li) => [li, words(li.dataset.search ?? '')]));
+
+    let topic = '';
+    const apply = (updateUrl = true) => {
+      const query = search.value.trim();
+      const terms = words(query);
+      let shown = 0;
+      for (const li of items) {
+        const inTopic = !topic || li.dataset.topics!.split(' ').includes(topic);
+        const postWords = index.get(li)!;
+        const match = inTopic && terms.every((t) => postWords.some((w) => w.startsWith(t)));
+        li.hidden = !match;
+        if (match) shown++;
+      }
+      for (const c of chips) c.setAttribute('aria-pressed', String(c.dataset.topic === topic));
+      empty.hidden = shown > 0;
+      if (hint) hint.hidden = query.length > 0;
+
+      const posts = `${shown} ${shown === 1 ? 'post' : 'posts'}`;
+      const name = chips.find((c) => c.dataset.topic === topic)?.dataset.label;
+      const where = topic ? ` in ${name}` : '';
+      status.textContent = query
+        ? `${posts} matching “${query}”${where}`
+        : topic
+          ? `Showing ${posts}${where}`
+          : `Showing all ${posts}`;
+
+      if (updateUrl) {
+        const url = new URL(location.href);
+        if (query) url.searchParams.set('q', query);
+        else url.searchParams.delete('q');
+        if (topic) url.searchParams.set('topic', topic);
+        else url.searchParams.delete('topic');
+        history.replaceState(null, '', url);
+      }
+    };
+
+    for (const c of chips)
+      c.addEventListener('click', () => {
+        topic = c.dataset.topic ?? '';
+        apply();
+      });
+    search.addEventListener('input', () => apply());
+    search.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && search.value) {
+        search.value = '';
+        apply();
+      }
+    });
+    document.querySelector('[data-search-reset]')?.addEventListener('click', () => {
+      search.value = '';
+      topic = '';
+      apply();
+      search.focus();
+    });
+    // Press "/" anywhere (outside a text field) to jump to search
+    document.addEventListener('keydown', (e) => {
+      const el = e.target instanceof Element ? e.target : null;
+      if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey || el?.closest('input, textarea, select, [contenteditable]')) return;
+      e.preventDefault();
+      search.focus();
+    });
+
+    const params = new URLSearchParams(location.search);
+    const initialTopic = params.get('topic') ?? '';
+    if (valid.has(initialTopic)) topic = initialTopic;
+    search.value = params.get('q') ?? '';
+    if (topic || search.value) {
+      apply(false);
+      chips.find((c) => c.dataset.topic === topic)?.scrollIntoView({ block: 'nearest', inline: 'center' });
+    }
+  }
+</script>

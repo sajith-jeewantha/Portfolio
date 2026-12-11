@@ -6,6 +6,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import { unified } from '@astrojs/markdown-remark';
+import rehypeVideoCards from './src/lib/rehype-video-cards.mjs';
 
 const SITE = 'https://sajithjeewantha.com';
 const BLOG_DIR = new URL('./src/content/blog/', import.meta.url);
@@ -62,8 +63,9 @@ export default defineConfig({
   },
   markdown: {
     // Math ($…$ and $$…$$) is rendered to static HTML by KaTeX at build time.
+    // "▶ **Watch:** [title](YouTube link)" lines become video cards (src/lib/rehype-video-cards.mjs).
     // remark/rehype plugins need the unified processor (the default one takes none).
-    processor: unified({ remarkPlugins: [remarkMath], rehypePlugins: [[rehypeKatex, { strict: false }]] }),
+    processor: unified({ remarkPlugins: [remarkMath], rehypePlugins: [[rehypeKatex, { strict: false }], rehypeVideoCards] }),
     // Mermaid fences are left as plain <pre> and drawn in the browser (roadmaps).
     syntaxHighlight: { type: 'shiki', excludeLangs: ['mermaid', 'math'] },
     shikiConfig: {
