@@ -6,6 +6,8 @@ import { getHeroArt } from '../hero-art';
 import { profile, site } from '../../lib/content';
 
 const HeroArt = getHeroArt(site.heroArt).Art;
+// The mission in five languages. English stays first in the HTML (search engines and screen readers).
+const missions = [{ lang: 'en', label: 'English', name: 'English', dir: 'ltr', text: profile.mission }, ...profile.missionTranslations];
 ---
 
 <section class="container-x grid items-center gap-14 pt-12 pb-20 lg:grid-cols-[1.1fr_1fr] lg:pt-20 lg:pb-28" aria-labelledby="hero-title">
@@ -29,9 +31,39 @@ const HeroArt = getHeroArt(site.heroArt).Art;
 
     <p class="mt-6 max-w-xl text-lg leading-relaxed text-text" data-reveal style="--delay:200ms">{profile.intro}</p>
 
-    <blockquote class="mt-6 max-w-xl border-l-2 border-gold/70 pl-5 font-display text-xl leading-snug text-ink italic" data-reveal style="--delay:260ms">
-      {profile.mission}
-    </blockquote>
+    <div class="mission mt-6 max-w-xl" data-reveal style="--delay:260ms">
+      <blockquote class="grid border-l-2 border-gold/70 pl-5 font-display text-xl leading-snug text-ink">
+        {
+          missions.map((m, i) => (
+            <p
+              lang={m.lang}
+              dir={m.dir}
+              data-mission={i}
+              aria-hidden={i === 0 ? undefined : 'true'}
+              class:list={['mission-line [grid-area:1/1]', m.lang === 'en' ? 'italic' : 'not-italic', { 'syriac text-lg': m.lang === 'syc', 'is-active': i === 0 }]}
+            >
+              {m.text}
+            </p>
+          ))
+        }
+      </blockquote>
+      <div class="mt-3 flex flex-wrap items-center gap-1 pl-5 text-xs" role="group" aria-label="Show the mission in another language">
+        {
+          missions.map((m, i) => (
+            <button
+              type="button"
+              data-mission-btn={i}
+              aria-pressed={i === 0 ? 'true' : 'false'}
+              title={m.name}
+              lang={m.lang}
+              class:list={['mission-btn cursor-pointer rounded-full px-2.5 py-1 text-muted transition-colors hover:text-ink', { syriac: m.lang === 'syc' }]}
+            >
+              {m.label}
+            </button>
+          ))
+        }
+      </div>
+    </div>
 
     <div class="mt-9 flex flex-wrap gap-3" data-reveal style="--delay:320ms">
       <a href={profile.contact.url} target="_blank" rel="noopener noreferrer" class="btn-primary">
@@ -76,3 +108,57 @@ const HeroArt = getHeroArt(site.heroArt).Art;
     <HeroArt />
   </div>
 </section>
+
+<style>
+  .mission-line {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.6s ease, visibility 0s linear 0.6s;
+  }
+  .mission-line.is-active {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.6s ease;
+  }
+  .mission-btn[aria-pressed='true'] {
+    background: var(--gold-soft);
+    color: var(--gold);
+    font-weight: 600;
+  }
+  .syriac {
+    font-family: 'Noto Sans Syriac', 'Noto Sans Syriac Eastern', 'Segoe UI Historic', 'Estrangelo Edessa', serif;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mission-line,
+    .mission-line.is-active {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  // Rotate the mission every 15 s. Pauses while hovered or focused, stops once a visitor
+  // picks a language, and never auto-rotates for "reduce motion" visitors.
+  const box = document.querySelector<HTMLElement>('.mission');
+  if (box) {
+    const lines = [...box.querySelectorAll<HTMLElement>('[data-mission]')];
+    const btns = [...box.querySelectorAll<HTMLButtonElement>('[data-mission-btn]')];
+    let current = 0, paused = false, stopped = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const show = (i: number) => {
+      current = i;
+      lines.forEach((l, j) => {
+        l.classList.toggle('is-active', j === i);
+        if (j === i) l.removeAttribute('aria-hidden'); else l.setAttribute('aria-hidden', 'true');
+      });
+      btns.forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
+    };
+    btns.forEach((b, i) => b.addEventListener('click', () => { stopped = true; show(i); }));
+    box.addEventListener('pointerenter', () => (paused = true));
+    box.addEventListener('pointerleave', () => (paused = false));
+    box.addEventListener('focusin', () => (paused = true));
+    box.addEventListener('focusout', () => (paused = false));
+    setInterval(() => {
+      if (!stopped && !paused && !document.hidden) show((current + 1) % lines.length);
+    }, 15000);
+  }
+</script>
