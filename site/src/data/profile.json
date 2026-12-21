@@ -13,6 +13,36 @@
   "avatarPosition": "18% 50%",
   "intro": "Hi, I'm Sajith Jeewantha — a passionate and innovative Software Engineer dedicated to creating impactful digital solutions.",
   "mission": "I strive to make this world a better place for people by moving forward with new technology and taking those around me with me.",
+  "missionTranslations": [
+    {
+      "lang": "ar",
+      "label": "العربية",
+      "name": "Arabic",
+      "dir": "rtl",
+      "text": "أسعى إلى جعل هذا العالم مكانًا أفضل للناس، بالمضيّ قُدمًا مع التكنولوجيا الحديثة وأخذ مَن حولي معي."
+    },
+    {
+      "lang": "syc",
+      "label": "ܐܪܡܝܐ",
+      "name": "Aramaic",
+      "dir": "rtl",
+      "text": "ܡܬܚܦܛ ܐܢܐ ܕܐܥܒܕ ܠܥܠܡܐ ܗܢܐ ܕܘܟܬܐ ܡܝܬܪܬܐ ܠܒܢܝ̈ܢܫܐ، ܟܕ ܡܬܩܕܡ ܐܢܐ ܥܡ ܬܟܢܘܠܘܓܝܐ ܚܕܬܐ، ܘܡܕܒܪ ܐܢܐ ܥܡܝ ܠܐܝܠܝܢ ܕܚܕܪܝ܀"
+    },
+    {
+      "lang": "ja",
+      "label": "日本語",
+      "name": "Japanese",
+      "dir": "ltr",
+      "text": "新しい技術とともに前へ進み、周りの人たちも一緒に連れて行くことで、この世界を人々にとってより良い場所にしたいと努めています。"
+    },
+    {
+      "lang": "hi",
+      "label": "हिन्दी",
+      "name": "Hindi",
+      "dir": "ltr",
+      "text": "मैं नई तकनीक के साथ आगे बढ़ते हुए और अपने आस-पास के लोगों को साथ लेकर, इस दुनिया को लोगों के लिए एक बेहतर जगह बनाने का प्रयास करता हूँ।"
+    }
+  ],
   "about": [
     "Passionate about creating innovative digital solutions that make a difference. I specialize in full-stack development, system architecture, and delivering exceptional user experiences.",
     "I'm currently a Software Engineer Intern at Choreo Labs (formerly WSO2), working across deep learning, machine learning, AI agents, the Model Context Protocol (MCP), data collection and integration.",

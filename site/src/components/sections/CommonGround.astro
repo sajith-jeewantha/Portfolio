@@ -1,0 +1,250 @@
+---
+/**
+ * "Common ground" — what Catholics and Muslims share: one God, shared words, shared
+ * beliefs, the same stories told in the Bible and the Quran, and bridges built in history.
+ *
+ * Bible quotes are from the Douay–Rheims (public domain, like the rest of the site).
+ * Quran passages are described in plain words with chapter:verse references, not quoted
+ * from a copyrighted translation. Emblems are drawn here as inline SVG.
+ */
+import Icon from '../Icon.astro';
+import SectionHeading from '../SectionHeading.astro';
+
+/** Words the two traditions share: English, Aramaic (the language Jesus spoke, in Syriac script) and Arabic. */
+const words = [
+  { catholic: 'God', aramaic: 'Alaha', syriac: 'ܐܠܗܐ', islam: 'Allah', arabic: 'الله', note: 'Alaha and Allah share one root; Arabic-speaking Catholics pray to God as Allah.' },
+  { catholic: 'Peace be with you', aramaic: 'Shlama', syriac: 'ܫܠܡܐ', islam: 'As-salamu alaykum', arabic: 'السلام عليكم', note: 'Shlama and Salam: the same word for peace.' },
+  { catholic: 'Amen', aramaic: 'Amin', syriac: 'ܐܡܝܢ', islam: 'Amin', arabic: 'آمين', note: 'Said at the end of prayers.' },
+  { catholic: 'Mary', aramaic: 'Maryam', syriac: 'ܡܪܝܡ', islam: 'Maryam', arabic: 'مريم', note: 'Mother of Jesus, honoured by both.' },
+  { catholic: 'Jesus, the Messiah', aramaic: 'Yeshu Mshiha', syriac: 'ܝܫܘܥ ܡܫܝܚܐ', islam: 'Isa al-Masih', arabic: 'عيسى المسيح', note: 'Called the Messiah in both books.' },
+  { catholic: 'Angel Gabriel', aramaic: 'Gabriel', syriac: 'ܓܒܪܝܐܝܠ', islam: 'Jibril', arabic: 'جبريل', note: 'The messenger of God’s word.' },
+  { catholic: 'Abraham', aramaic: 'Abraham', syriac: 'ܐܒܪܗܡ', islam: 'Ibrahim', arabic: 'إبراهيم', note: 'Father of faith for both.' },
+  { catholic: 'Moses', aramaic: 'Moshe', syriac: 'ܡܘܫܐ', islam: 'Musa', arabic: 'موسى', note: 'The prophet named most in the Quran.' },
+  { catholic: 'Gospel', aramaic: 'Ewangeliyon', syriac: 'ܐܘܢܓܠܝܘܢ', islam: 'Injil', arabic: 'الإنجيل', note: 'Honoured in the Quran as a book from God.' },
+  { catholic: 'Psalms of David', aramaic: 'Mazmore', syriac: 'ܡܙܡܘܪ̈ܐ', islam: 'Zabur', arabic: 'الزبور', note: 'Given to David (Dawud).' },
+];
+
+/** Beliefs and practices held in common. */
+const beliefs = [
+  { icon: 'sun', title: 'One God', text: 'One God, living and merciful, creator of heaven and earth, who speaks to people through prophets.', tone: 'text-gold' },
+  { icon: 'sparkles', title: 'Daily prayer', text: 'Catholics pray the Liturgy of the Hours and the rosary; Muslims pray five daily prayers (salah). Both count prayers on beads.', tone: 'text-lapis' },
+  { icon: 'hand-heart', title: 'Charity', text: 'Giving to the poor is a duty: almsgiving in the Church, zakat and sadaqah in Islam.', tone: 'text-ruby' },
+  { icon: 'moon-star', title: 'Fasting', text: 'Lent before Easter and the month of Ramadan: fasting to grow closer to God and kinder to others.', tone: 'text-emerald' },
+  { icon: 'feather', title: 'Angels', text: 'Both believe in angels who serve God, Gabriel (Jibril) and Michael (Mika’il) among them.', tone: 'text-gold' },
+  { icon: 'scroll', title: 'Prophets and scripture', text: 'Noah, Abraham, Moses, David, John the Baptist and Jesus are honoured in both traditions.', tone: 'text-lapis' },
+  { icon: 'flower-2', title: 'Mary', text: 'Mary is the only woman named in the Quran, with a whole chapter named after her (Surah 19, Maryam).', tone: 'text-ruby' },
+  { icon: 'scale', title: 'Judgement and mercy', text: 'A day of resurrection and judgement, and hope in God’s mercy for those who repent.', tone: 'text-emerald' },
+];
+
+/** Stories told in both books. */
+const stories = [
+  { title: 'Adam and Eve', text: 'God creates Adam and his wife; they eat from the forbidden tree, turn back to God and are sent out of the garden.', bible: 'Genesis 2–3', quran: 'Quran 2:30–38; 7:11–25' },
+  { title: 'Noah and the flood', text: 'Noah warns his people, builds the ark at God’s command and is saved from the flood with the believers.', bible: 'Genesis 6–9', quran: 'Quran 11:25–48; Surah 71' },
+  { title: 'Abraham’s sacrifice', text: 'Abraham is ready to offer his son to God, and God spares the boy and provides a ram instead.', bible: 'Genesis 22', quran: 'Quran 37:99–111', note: 'Genesis names Isaac; the Quran does not name the son, and Muslims traditionally say Ishmael.' },
+  { title: 'Joseph and his brothers', text: 'Thrown in a well by jealous brothers, sold into Egypt, Joseph rises to power and forgives his family.', bible: 'Genesis 37–50', quran: 'Surah 12, Yusuf' },
+  { title: 'Moses and Pharaoh', text: 'Moses meets God at the burning bush, confronts Pharaoh, and leads his people through the parted sea.', bible: 'Exodus 3–14', quran: 'Quran 20:9–79; 28:3–43' },
+  { title: 'David and Goliath', text: 'The young David defeats the giant Goliath (Jalut) and later becomes a king given wisdom.', bible: '1 Samuel 17', quran: 'Quran 2:249–251' },
+  { title: 'Solomon and the Queen of Sheba', text: 'The wise king Solomon receives the Queen of Sheba, who comes to believe in the one God.', bible: '1 Kings 10:1–13', quran: 'Quran 27:20–44' },
+  { title: 'Jonah and the great fish', text: 'Jonah runs from his mission, is swallowed by a great fish, prays from its belly and is saved.', bible: 'Jonah 1–4', quran: 'Quran 37:139–148; 21:87–88' },
+  { title: 'Zechariah and John', text: 'Old Zechariah prays for a child and is told he will have a son, John (Yahya), the prophet.', bible: 'Luke 1:5–25', quran: 'Quran 19:2–15; 3:38–41' },
+  { title: 'The Annunciation', text: 'The angel tells Mary she will bear a holy son though no man has touched her; she trusts God.', bible: 'Luke 1:26–38', quran: 'Quran 3:42–47; 19:16–21' },
+  { title: 'The birth of Jesus', text: 'Mary gives birth to Jesus, a sign of God’s mercy for the world.', bible: 'Luke 2:1–20', quran: 'Quran 19:22–33', note: 'The Quran tells of the birth beneath a palm tree, and of the infant Jesus speaking.' },
+  { title: 'Miracles of Jesus', text: 'By God’s power Jesus heals the blind and the leper and raises the dead.', bible: 'Luke 7:11–22', quran: 'Quran 3:49; 5:110' },
+];
+
+/** Bridges between Catholics and Muslims across history. */
+const bridges = [
+  { year: 'c. 615', title: 'Refuge in Aksum', text: 'The first Muslims, persecuted in Mecca, were sheltered by the Christian king of Aksum (Ethiopia).' },
+  { year: '1219', title: 'St Francis meets the Sultan', text: 'Francis of Assisi crossed the lines of the Fifth Crusade to meet Sultan al-Kamil in peace.' },
+  { year: '1965', title: 'Nostra Aetate', text: 'The Second Vatican Council said the Church regards Muslims with esteem, as people who adore the one God.' },
+  { year: '2001', title: 'A pope in a mosque', text: 'St John Paul II visited the Umayyad Mosque in Damascus, the first pope to enter a mosque on a papal visit.' },
+  { year: '2007', title: 'A Common Word', text: '138 Muslim scholars wrote to Christian leaders: we share love of God and love of neighbour.' },
+  { year: '2019', title: 'Human Fraternity', text: 'Pope Francis and the Grand Imam of Al-Azhar signed the Document on Human Fraternity in Abu Dhabi.' },
+];
+
+/** Twin teachings: a Douay–Rheims verse beside the matching Quran teaching in plain words. */
+const twins = [
+  { bible: 'Thou shalt love the Lord thy God with thy whole heart.', bibleRef: 'Mark 12:30', quran: 'Those who believe are strongest in their love for God.', quranRef: 'Quran 2:165' },
+  { bible: 'Blessed are the peacemakers: for they shall be called the children of God.', bibleRef: 'Matthew 5:9', quran: 'Making peace between people is among the best of deeds; God loves those who act justly.', quranRef: 'Quran 4:114; 49:9' },
+];
+---
+
+<section id="common-ground" class="container-x py-20" aria-labelledby="common-ground-title">
+  <SectionHeading
+    id="common-ground-title"
+    index="09"
+    eyebrow="Common ground · Catholic & Muslim"
+    title="One God,"
+    accent="one family of faith."
+    description="I believe the God Catholics worship and Allah, whom Muslims worship, are the same one good God. These are the words, beliefs and stories the two traditions share."
+  />
+
+  <!-- Emblems: cross and crescent, side by side under one God -->
+  <div class="pane relative overflow-hidden p-6 sm:p-10" data-reveal>
+    <svg viewBox="0 0 200 200" class="pointer-events-none absolute -top-14 -left-14 size-64 text-lapis opacity-[0.07]" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+      <circle cx="100" cy="100" r="96"></circle><circle cx="100" cy="100" r="58"></circle><circle cx="100" cy="100" r="22"></circle>
+      {Array.from({ length: 12 }, (_, i) => <path d={`M100 100 L${100 + 96 * Math.sin((i * Math.PI) / 6)} ${100 - 96 * Math.cos((i * Math.PI) / 6)}`} />)}
+    </svg>
+    <svg viewBox="0 0 200 200" class="pointer-events-none absolute -right-14 -bottom-14 size-64 text-emerald opacity-[0.09]" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+      {[0, 1, 2].map((r) => <g transform={`translate(100 100) scale(${1 - r * 0.3})`}><rect x="-70" y="-70" width="140" height="140" /><rect x="-70" y="-70" width="140" height="140" transform="rotate(45)" /></g>)}
+      <circle cx="100" cy="100" r="18"></circle>
+    </svg>
+
+    <div class="relative grid items-center gap-8 md:grid-cols-[1fr_auto_1fr]">
+      <figure class="flex flex-col items-center text-center">
+        <svg viewBox="0 0 120 150" class="h-40 w-32" aria-label="A Latin cross inside a Gothic arch" role="img">
+          <path d="M10 148 V60 Q10 12 60 4 Q110 12 110 60 V148 Z" fill="var(--lapis-soft)" stroke="var(--lapis)" stroke-width="3" />
+          <path d="M22 148 V64 Q22 24 60 16 Q98 24 98 64 V148" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-dasharray="2 4" />
+          <rect x="53" y="34" width="14" height="96" rx="2" fill="var(--ruby)" />
+          <rect x="32" y="58" width="56" height="14" rx="2" fill="var(--ruby)" />
+          <circle cx="60" cy="65" r="5" fill="var(--gold)" />
+        </svg>
+        <figcaption class="mt-4">
+          <span class="block font-display text-2xl font-semibold text-ink">Catholic</span>
+          <span class="font-mono text-[11px] tracking-wide text-lapis">The cross · The Holy Bible</span>
+        </figcaption>
+      </figure>
+
+      <div class="flex flex-col items-center text-center">
+        <svg viewBox="0 0 120 120" class="size-28" aria-hidden="true">
+          <circle cx="60" cy="60" r="56" fill="none" stroke="var(--gold)" stroke-width="2" />
+          <circle cx="60" cy="60" r="46" fill="var(--gold-soft)" stroke="var(--gold)" stroke-width="1" />
+          {Array.from({ length: 16 }, (_, i) => <path d={`M60 60 L${60 + 46 * Math.sin((i * Math.PI) / 8)} ${60 - 46 * Math.cos((i * Math.PI) / 8)}`} stroke="var(--gold)" stroke-width="0.6" opacity="0.5" />)}
+          <text x="60" y="56" text-anchor="middle" font-family="var(--font-display)" font-size="20" font-weight="700" fill="var(--ink)">God</text>
+          <text x="60" y="82" text-anchor="middle" font-size="22" fill="var(--ink)" lang="ar" direction="rtl">الله</text>
+        </svg>
+        <p class="mt-3 max-w-[16rem] font-display text-lg leading-snug text-ink italic">One God, merciful and good, called by many names.</p>
+      </div>
+
+      <figure class="flex flex-col items-center text-center">
+        <svg viewBox="0 0 120 150" class="h-40 w-32" aria-label="A crescent and star inside a horseshoe arch" role="img">
+          <path d="M10 148 V70 Q4 24 60 6 Q116 24 110 70 V148 Z" fill="var(--emerald-soft)" stroke="var(--emerald)" stroke-width="3" />
+          <g transform="translate(60 80)" fill="none" stroke="var(--gold)" stroke-width="1.2" opacity="0.8">
+            <rect x="-34" y="-34" width="68" height="68" /><rect x="-34" y="-34" width="68" height="68" transform="rotate(45)" />
+          </g>
+          <path d="M70 52 A30 30 0 1 0 70 108 A24 24 0 1 1 70 52 Z" fill="var(--emerald)" />
+          <path d="M80 68 L83.5 77 L93 77 L85.5 83 L88.5 92 L80 86.5 L71.5 92 L74.5 83 L67 77 L76.5 77 Z" fill="var(--gold)" />
+        </svg>
+        <figcaption class="mt-4">
+          <span class="block font-display text-2xl font-semibold text-ink">Islam</span>
+          <span class="font-mono text-[11px] tracking-wide text-emerald">The crescent and star · The Holy Quran</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <!-- Twin teachings -->
+    <ul class="relative mt-10 grid gap-4 border-t border-line pt-8 md:grid-cols-2">
+      {
+        twins.map((t) => (
+          <li class="grid gap-3 rounded-xl border border-line bg-elev/60 p-5 sm:grid-cols-2">
+            <div>
+              <p class="font-display text-lg leading-snug text-ink italic">&ldquo;{t.bible}&rdquo;</p>
+              <p class="mt-2 font-mono text-[11px] tracking-wide text-lapis">{t.bibleRef} · Douay–Rheims</p>
+            </div>
+            <div class="sm:border-l sm:border-line sm:pl-4">
+              <p class="font-display text-lg leading-snug text-ink">{t.quran}</p>
+              <p class="mt-2 font-mono text-[11px] tracking-wide text-emerald">{t.quranRef} · in plain words</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <!-- Shared words -->
+  <h3 class="mt-16 mb-5 flex items-center gap-2 text-lg font-semibold text-ink">
+    <span class="grid size-8 place-items-center rounded-lg bg-gold-soft text-gold"><Icon name="languages" size="16" /></span>
+    Shared words
+  </h3>
+  <p class="-mt-2 mb-5 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
+    <span><span class="font-semibold text-lapis">Aramaic</span>: the language Jesus spoke, in Syriac script</span>
+    <span><span class="font-semibold text-emerald">Arabic</span>: the language of the Quran</span>
+  </p>
+  <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-5" data-reveal>
+    {
+      words.map((w) => (
+        <li class="pane flex flex-col p-4">
+          <p class="text-sm font-semibold text-ink">{w.catholic}</p>
+          <p class="mt-2 flex items-baseline justify-between gap-2" title="Aramaic">
+            <span class="text-sm font-semibold text-lapis">{w.aramaic}</span>
+            <span class="syriac text-lg text-ink" lang="syc" dir="rtl">{w.syriac}</span>
+          </p>
+          <p class="mt-1 flex items-baseline justify-between gap-2" title="Arabic">
+            <span class="text-sm font-semibold text-emerald">{w.islam}</span>
+            <span class="text-lg text-ink" lang="ar" dir="rtl">{w.arabic}</span>
+          </p>
+          <p class="mt-2 text-xs leading-relaxed text-muted">{w.note}</p>
+        </li>
+      ))
+    }
+  </ul>
+
+  <!-- Shared beliefs -->
+  <h3 class="mt-16 mb-5 flex items-center gap-2 text-lg font-semibold text-ink">
+    <span class="grid size-8 place-items-center rounded-lg bg-gold-soft text-gold"><Icon name="heart-handshake" size="16" /></span>
+    What both believe
+  </h3>
+  <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-reveal>
+    {
+      beliefs.map((b) => (
+        <li class="pane pane-hover p-5">
+          <Icon name={b.icon} size="22" class={b.tone} />
+          <h4 class="mt-3 font-display text-xl font-semibold text-ink">{b.title}</h4>
+          <p class="mt-2 text-sm leading-relaxed text-muted">{b.text}</p>
+        </li>
+      ))
+    }
+  </ul>
+
+  <!-- Same stories -->
+  <h3 class="mt-16 mb-5 flex items-center gap-2 text-lg font-semibold text-ink">
+    <span class="grid size-8 place-items-center rounded-lg bg-gold-soft text-gold"><Icon name="book-open" size="16" /></span>
+    The same stories, in both books
+  </h3>
+  <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-reveal>
+    {
+      stories.map((s) => (
+        <li class="pane pane-hover flex flex-col p-5">
+          <h4 class="font-display text-xl font-semibold text-ink">{s.title}</h4>
+          <p class="mt-2 text-sm leading-relaxed text-muted">{s.text}</p>
+          {s.note && <p class="mt-2 text-xs leading-relaxed text-muted italic">{s.note}</p>}
+          <p class="mt-auto flex flex-wrap gap-2 pt-4 font-mono text-[11px]">
+            <span class="rounded-md bg-lapis-soft px-2 py-0.5 text-lapis">{s.bible}</span>
+            <span class="rounded-md bg-emerald-soft px-2 py-0.5 text-emerald">{s.quran}</span>
+          </p>
+        </li>
+      ))
+    }
+  </ul>
+
+  <!-- Bridges in history -->
+  <h3 class="mt-16 mb-5 flex items-center gap-2 text-lg font-semibold text-ink">
+    <span class="grid size-8 place-items-center rounded-lg bg-gold-soft text-gold"><Icon name="landmark" size="16" /></span>
+    Bridges in history
+  </h3>
+  <ol class="relative grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-reveal>
+    {
+      bridges.map((b) => (
+        <li class="pane p-5">
+          <p class="font-mono text-xs tracking-wide text-gold">{b.year}</p>
+          <h4 class="mt-1 font-display text-xl font-semibold text-ink">{b.title}</h4>
+          <p class="mt-2 text-sm leading-relaxed text-muted">{b.text}</p>
+        </li>
+      ))
+    }
+  </ol>
+
+  <p class="mx-auto mt-12 max-w-3xl text-center text-sm leading-relaxed text-muted">
+    Catholics and Muslims also differ in real ways. Catholics believe in the Holy Trinity and that Jesus is the Son of God; Muslims believe God is one without
+    partner and honour Jesus as a great prophet and the Messiah. This section celebrates what the two share, with respect for both.
+  </p>
+  <p class="mt-4 text-center font-display text-2xl text-ink">
+    Peace be with you · <span lang="ar" dir="rtl">السلام عليكم</span>
+  </p>
+</section>
+
+<style>
+  .syriac {
+    font-family: 'Noto Sans Syriac', 'Noto Sans Syriac Eastern', 'Segoe UI Historic', 'Estrangelo Edessa', serif;
+  }
+</style>
