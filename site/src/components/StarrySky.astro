@@ -2,16 +2,21 @@
 /**
  * Animated night-sky background behind every page: twinkling stars with faint
  * constellation lines, small gold Latin crosses, a Star of Bethlehem and the
- * occasional shooting star. Stars and crosses move away from the cursor (or a
+ * occasional shooting star. With `words` (home page) the same Arabic and Aramaic
+ * words as the "Common ground" section drift among them: Allah/Alaha, Salam/Shlama… Stars and crosses move away from the cursor (or a
  * finger on touch screens) and drift back.
  *
  * - Colours come from the theme tokens and update live when the theme changes.
  * - "Reduce motion" visitors get a still sky; the loop pauses in hidden tabs.
  * - Decorative only: aria-hidden, no pointer events, drawn behind content.
  */
+interface Props {
+  words?: boolean;
+}
+const { words = false } = Astro.props;
 ---
 
-<canvas class="starry-sky" aria-hidden="true"></canvas>
+<canvas class="starry-sky" aria-hidden="true" data-words={words ? '' : undefined}></canvas>
 
 <style>
   .starry-sky {
@@ -30,7 +35,11 @@
   // Tuned in the background demo (stars 1×, cursor reach 80 px, lines on).
   const SETTINGS = { density: 1, radius: 80, symbols: true, shooting: true, lines: true, halo: true };
 
-  type Kind = 'star' | 'sparkle' | 'cross' | 'bethlehem';
+  type Kind = 'star' | 'sparkle' | 'cross' | 'bethlehem' | 'word';
+  // The Arabic and Aramaic (Syriac script) words shown in the "Common ground" section.
+  const ARABIC = ['الله', 'السلام عليكم', 'آمين', 'مريم', 'عيسى المسيح', 'جبريل', 'إبراهيم', 'موسى', 'الإنجيل', 'الزبور'];
+  const ARAMAIC = ['ܐܠܗܐ', 'ܫܠܡܐ', 'ܐܡܝܢ', 'ܡܪܝܡ', 'ܝܫܘܥ ܡܫܝܚܐ', 'ܐܒܐ', 'ܡܪܢ ܐܬܐ'];
+  const shuffle = <T,>(a: T[]) => [...a].sort(() => Math.random() - 0.5);
   interface Particle {
     kind: Kind;
     z: number;
@@ -41,6 +50,7 @@
     tw: number; ph: number; // twinkle speed + phase
     c: string;
     rot: number;
+    text?: string;
   }
 
   const canvas = document.querySelector<HTMLCanvasElement>('canvas.starry-sky');
@@ -49,6 +59,7 @@
   if (canvas && ctx) {
     const root = document.documentElement;
     const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    const showWords = canvas.hasAttribute('data-words');
     const mouse = { x: -9999, y: -9999, active: false };
     let W = 0, H = 0, parts: Particle[] = [];
     let palette = { dark: true, star: [] as string[], gold: '#e8bb52', line: 'rgba(200,205,255,' };
@@ -97,6 +108,16 @@
         const p = make('cross');
         p.z = rand(0.75, 1); p.dx *= 0.35; p.dy *= 0.35;
         parts.push(p);
+      }
+      if (showWords) {
+        // Same total as before, split between the two scripts.
+        const big = W > 900;
+        const words = shuffle([...shuffle(ARABIC).slice(0, big ? 4 : 2), ...shuffle(ARAMAIC).slice(0, big ? 3 : 2)]);
+        for (const text of words) {
+          const p = make('word');
+          p.text = text; p.z = rand(0.7, 1); p.r = rand(17, 24); p.dx *= 0.3; p.dy *= 0.3; p.tw *= 0.6;
+          parts.push(p);
+        }
       }
       for (let i = 0, c = W > 700 ? 2 : 1; i < c; i++) {
         const p = make('bethlehem');
@@ -235,7 +256,7 @@
       if (SETTINGS.halo && mouse.active && !reduce.matches) glow(mouse.x, mouse.y, SETTINGS.radius * 1.1, palette.gold, dark ? 0.07 : 0.06);
 
       if (SETTINGS.lines) {
-        const near = parts.filter((p) => p.kind !== 'star' || p.z > 0.75);
+        const near = parts.filter((p) => p.kind !== 'word' && (p.kind !== 'star' || p.z > 0.75));
         ctx!.lineWidth = 0.6;
         for (let i = 0; i < near.length; i++) {
           const a = near[i], ax = a.hx + a.ox, ay = a.hy + a.oy;
@@ -266,6 +287,13 @@
           sparkle(x, y, p.r * (0.8 + 0.25 * tw), p.rot, p.c, a);
         } else if (p.kind === 'cross' && SETTINGS.symbols) {
           cross(x, y, p.r * 2, palette.gold, (dark ? 0.6 + 0.3 * tw : 0.5 + 0.25 * tw) * (0.6 + p.z * 0.4));
+        } else if (p.kind === 'word' && SETTINGS.symbols) {
+          const a = (dark ? 0.3 + 0.2 * tw : 0.22 + 0.14 * tw) * p.z;
+          glow(x, y, p.r * 2.2, palette.gold, a * (dark ? 0.25 : 0.15));
+          ctx!.font = `${Math.round(p.r)}px 'Noto Naskh Arabic', 'Geeza Pro', 'Arabic Typesetting', 'Noto Sans Syriac', 'Segoe UI Historic', 'Estrangelo Edessa', 'Segoe UI', serif`;
+          ctx!.textAlign = 'center'; ctx!.textBaseline = 'middle'; ctx!.direction = 'rtl';
+          ctx!.fillStyle = hexA(palette.gold, a);
+          ctx!.fillText(p.text!, x, y);
         } else if (p.kind === 'bethlehem' && SETTINGS.symbols) {
           bethlehem(x, y, p.r * 0.55, t + p.ph, palette.gold);
         }

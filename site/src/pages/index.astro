@@ -9,6 +9,7 @@ import HuggingFace from '../components/sections/HuggingFace.astro';
 import Stack from '../components/sections/Stack.astro';
 import LatestPosts from '../components/sections/LatestPosts.astro';
 import Scripture from '../components/sections/Scripture.astro';
+import CommonGround from '../components/sections/CommonGround.astro';
 import Contact from '../components/sections/Contact.astro';
 import VerseDivider from '../components/VerseDivider.astro';
 import { getImage } from 'astro:assets';
@@ -63,7 +64,7 @@ const jsonLd = {
 };
 ---
 
-<BaseLayout jsonLd={jsonLd}>
+<BaseLayout jsonLd={jsonLd} sky="faith">
   <Hero />
   <div class="container-x"><VerseDivider id="phil-4-13" /></div>
   <About stats={stats} />
@@ -75,5 +76,6 @@ const jsonLd = {
   <Education />
   <LatestPosts posts={posts.slice(0, 3)} />
   <Scripture />
+  <CommonGround />
   <Contact />
 </BaseLayout>
